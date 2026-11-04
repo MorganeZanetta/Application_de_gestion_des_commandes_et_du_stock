@@ -1,0 +1,248 @@
+/* ==========================================
+   GESTION DES STOCKS - STYLES GLOBAUX & CARTES
+   ========================================== */
+
+.stock-manager-container {
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Chargement */
+.stock-loading-wrapper {
+  text-align: center;
+  padding: 50px;
+  color: #39ff14;
+}
+
+.stock-loading-text {
+  font-size: 1.2rem;
+  font-family: "Permanent Marker", cursive, sans-serif;
+}
+
+/* Header avec alignement propre et espacement pour éviter que le bouton ne "mange" le titre */
+.stock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px; /* Empêche les éléments de se coller ou d'empiéter l'un sur l'autre */
+  margin-bottom: 30px;
+}
+
+/* Titre avec autorisaton de s'adapter si la largeur d'écran diminue */
+.stock-title {
+  font-family: "Permanent Marker", cursive, sans-serif;
+  color: #facc15;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+  margin: 0;
+  font-size: 1.8rem; /* Ajustement optionnel si le titre est trop massif */
+  flex: 1; /* Permet au titre d'occuper son espace naturel sans écraser le bouton */
+}
+
+/* Bouton actualiser ultra-compact en largeur */
+.stock-refresh-btn {
+  padding: 2px 6px;
+  width: fit-content;
+  flex-shrink: 0; /* IMPÉRATIF : Empêche le bouton de déborder ou de se faire écraser */
+  font-size: 0.95rem;
+  line-height: 1.2;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Recherche */
+.stock-search-wrapper {
+  margin-bottom: 25px;
+}
+
+.stock-search-input {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background-color: #1e120d;
+  border: 2px solid #fbbf24;
+  color: #fef3c7;
+  font-size: 1.1rem;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  outline: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+}
+
+.stock-search-input:focus {
+  border-color: #39ff14;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+}
+
+/* Grille */
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Carte d'ingrédient */
+.stock-card {
+  background-color: #1e120d;
+  border: 2px solid #fbbf24;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  color: #fef3c7;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.stock-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Badges et actions de haut de carte */
+.stock-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stock-delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.stock-delete-btn:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  transform: scale(1.15);
+}
+
+/* Groupe de quantité & boutons + / - */
+.stock-quantity-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stock-action-buttons {
+  display: flex;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+.stock-qty-btn {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #fbbf24;
+  border-radius: 6px;
+  background-color: #1b2620;
+  color: #fef3c7;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.stock-qty-btn.increase:hover {
+  background-color: #39ff14;
+  color: #121b16;
+  border-color: #39ff14;
+  box-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+}
+
+.stock-qty-btn.decrease:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+/* État stock critique */
+.stock-card.low-stock {
+  border-color: #ef4444;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+}
+
+.stock-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.stock-card-title {
+  margin: 0 0 8px 0;
+  color: #facc15;
+  font-size: 1.3rem;
+  font-family: "Permanent Marker", cursive, sans-serif;
+}
+
+.stock-alert-badge {
+  background-color: #ef4444;
+  color: white;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-family: sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+}
+
+.stock-card-mapping {
+  margin: 0 0 15px 0;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.stock-mapping-highlight {
+  color: #00ffcc;
+}
+
+/* Pied de carte */
+.stock-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed rgba(251, 191, 36, 0.3);
+  padding-top: 12px;
+  margin-top: 10px;
+}
+
+.stock-quantity-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  font-family: "Permanent Marker", cursive, sans-serif;
+}
+
+.text-normal {
+  color: #39ff14;
+}
+
+.text-critical {
+  color: #ef4444;
+}
+
+.stock-unit {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.stock-threshold {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  text-align: right;
+  line-height: 1.2;
+}

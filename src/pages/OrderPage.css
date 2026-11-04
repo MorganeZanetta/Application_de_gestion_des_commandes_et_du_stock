@@ -1,0 +1,813 @@
+/* ==========================================
+1. STYLES GLOBAUX
+   ========================================== */
+:root {
+  --bg-main: #1c1411; /* Fond marron très sombre et enveloppant */
+  --text-color: #fef3c7;
+  --card-bg: #1b2620; /* Vert vintage pour les cartes */
+  --primary-color: #facc15; /* Jaune éclatant */
+  --success-color: #10b981;
+  --danger-color: #ef4444;
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Fond marron mat et chaleureux, effet bois/lounge chic */
+  background-color: #1c1411;
+  background-image:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(239, 68, 68, 0.06) 0%,
+      transparent 70%
+    ),
+    linear-gradient(to bottom, #140e0b, #241a15);
+  color: var(--text-color);
+}
+
+h1 {
+  text-align: center;
+  color: var(--text-color);
+  color: #fef3c7 !important;
+  /* Titre élégant avec une lueur rouge/blanc chaud */
+  font-family: "Caveat", cursive, sans-serif !important;
+  font-size: 1.5rem !important; /* Les polices manuscrites ont souvent besoin d'être un tout petit peu plus grandes */
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   2. MISE EN PAGE / LAYOUT
+   ========================================== */
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-img {
+  height: 130px;
+  width: 130px; /* On force une largeur égale à la hauteur pour obtenir un carré parfait */
+  object-fit: cover; /* Recadre l'image pour qu'elle remplisse bien le cercle sans se déformer */
+  border-radius: 50%; /* Transforme l'image en cercle */
+  border: 3px solid #ffcc00; /* Une bordure stylisée (couleur style Wubba Lubba / Sci-Fi) */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Ajoute du relief */
+}
+
+.dish-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Section de chaque catégorie */
+.category-section {
+  background-color: #2d1e18;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(245, 230, 211, 0.15);
+}
+
+.category-section h2 {
+  margin-top: 0;
+  border-bottom: 2px solid rgba(245, 230, 211, 0.15);
+  padding-bottom: 8px;
+  color: #fef3c7;
+}
+
+/* Conteneur global en deux colonnes (si utilisé) */
+.order-layout {
+  display: flex;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.category-sidebar {
+  width: 280px;
+  background: #1e120d; /* Marron sombre de type panneau de contrôle */
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(251, 191, 36, 0.3); /* Contour doré subtil */
+  height: fit-content;
+}
+
+.category-sidebar h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  border-bottom: 2px solid rgba(251, 191, 36, 0.3);
+  padding-bottom: 8px;
+  color: #facc15; /* Titre en jaune éclatant */
+  font-family: "Permanent Marker", cursive, sans-serif;
+  text-align: center;
+}
+
+.category-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-sidebar li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border-left: 4px solid transparent;
+  transition: all 0.2s ease;
+  color: #f5e6d3;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.1rem;
+}
+
+.category-sidebar li:hover {
+  background-color: rgba(251, 191, 36, 0.1);
+  color: #facc15;
+}
+
+.category-sidebar li.active-category {
+  background-color: rgba(251, 191, 36, 0.2);
+  font-weight: bold;
+  color: #facc15;
+  border-left-color: #facc15;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+}
+
+/* ==========================================
+   3. CARTES DE PLATS (TOUT CENTRÉ)
+   ========================================== */
+.dish-card {
+  background-color: #1b2620; /* Fond vert vintage pour les cartes */
+  border-radius: 25px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centre horizontalement tous les enfants */
+  text-align: center; /* Centre les textes */
+  gap: 12px;
+
+  /* Effet contour or et rouge lumineux */
+  position: relative;
+  border: 3px solid transparent;
+  background-image:
+    linear-gradient(#1b2620, #1b2620),
+    linear-gradient(135deg, #fbbf24, #ef4444, #d97706);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+
+  /* Ombre et lueur néon or/rouge */
+  box-shadow:
+    0 0 15px rgba(251, 191, 36, 0.2),
+    0 0 30px rgba(239, 68, 68, 0.15);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+/* Effet au survol : la lueur or et rouge devient éclatante */
+.dish-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 0 25px rgba(251, 191, 36, 0.5),
+    0 0 45px rgba(239, 68, 68, 0.4);
+}
+/* Effet au survol de la carte */
+.dish-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 0 25px rgba(251, 191, 36, 0.5),
+    0 0 45px rgba(239, 68, 68, 0.4);
+}
+
+/* Conteneur interne s'il existe (dish-info) */
+.dish-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Force le centrage à l'intérieur de dish-info */
+  text-align: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Image du plat centrée */
+.dish-card img,
+.dish-info img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 2px solid rgba(251, 191, 36, 0.4);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+  margin-bottom: 4px;
+}
+
+/* Titres (h1 / h2) centrés */
+.dish-card h1,
+.dish-card h2,
+.dish-info h1 {
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin: 0;
+  text-align: center; /* S'assure que le titre n'est plus à gauche */
+}
+
+/* Titre en jaune éclatant */
+.dish-card h1,
+.dish-card h2,
+.dish-info h1 {
+  font-family: "Permanent Marker", cursive, sans-serif !important;
+  font-size: 1.35rem !important; /* Plus imposante par nature */
+  font-weight: 400 !important;
+  color: #facc15 !important;
+  text-shadow: 0 0 6px rgba(251, 191, 36, 0.6);
+  letter-spacing: 1px;
+}
+
+/* Description */
+.dish-card p,
+.dish-info p {
+  color: #f5e6d3;
+  font-size: 0.95rem;
+  margin: 0;
+  max-width: 90%;
+  text-align: center;
+  font-family: "Patrick Hand", cursive, sans-serif !important;
+  font-size: 1.15rem !important; /* Taille idéale pour bien lire */
+  font-weight: 400 !important;
+  color: #fef3c7 !important;
+  text-shadow: 0 0 2px rgba(254, 243, 199, 0.3);
+  letter-spacing: 0.5px;
+}
+
+/* Prix en Vert Menthe / Néon */
+.dish-price {
+  font-weight: bold;
+  font-size: 1.25rem;
+  color: #00ffcc; /* Vert menthe fluo très lumineux */
+  text-shadow: 0 0 8px rgba(0, 255, 204, 0.7); /* Lueur néon assortie */
+}
+
+/* Statuts de disponibilité centrés */
+.status-available {
+  color: var(--success-color);
+  font-weight: 500;
+  margin: 0;
+  text-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+}
+
+.status-unavailable {
+  color: var(--danger-color);
+  font-weight: 500;
+  margin: 0;
+  text-shadow: 0 0 5px rgba(239, 68, 68, 0.5);
+}
+
+/* Sélecteur de cuisson centré */
+.cuisson-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0;
+  color: #fef3c7;
+  font-size: 0.9rem;
+}
+
+.cuisson-selector select {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #fbbf24;
+  background-color: #1b2620;
+  color: #facc15;
+  font-weight: bold;
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.3);
+}
+
+.dish-card button {
+  /* Police Permanent Marker avec police de secours manuscrite */
+  font-family: "Permanent Marker", cursive, sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+
+  /* Style au repos : Jaune d'or */
+  background-color: #fbbf24;
+  color: #1b2620;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+  margin-top: 6px;
+  align-self: center;
+
+  /* Transitions fluides pour la couleur, la taille et la lueur */
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
+
+  /* Lueur jaune au repos */
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+}
+
+.dish-card button:hover:not(:disabled) {
+  /* Passage au Vert Menthe / Cyan Néon au survol */
+  background-color: #00ffcc;
+  color: #1b2620;
+  transform: scale(1.05);
+
+  /* Lueur cyan néon intense */
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.9);
+}
+
+.dish-card button:disabled {
+  background-color: #223028;
+  color: #6b8273;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================
+   AGENCEMENT EN GRILLE POUR LES PLATS
+   ========================================== */
+
+/* Si vous utilisez un conteneur global de type .dishes-container */
+.dishes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+/* OU si vous préférez que cela s'applique directement à l'intérieur de chaque catégorie */
+.category-section {
+  background-color: #2d1e18;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+
+  /* Transformation de la section en grille pour les cartes de plats */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* ==========================================
+   HEADER & PANIER (SURVOL ASIDE)
+   ========================================== */
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #1c1411;
+  border-bottom: 2px solid rgba(251, 191, 36, 0.2);
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-radius: 0 0 12px 12px;
+}
+
+.cart-container {
+  position: relative;
+}
+
+.cart-icon-btn {
+  background-color: #39ff14; /* Vert vintage de tes cartes */
+  color: #facc15; /* Jaune éclatant */
+  border: 2px solid #fbbf24;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.cart-icon-btn:hover {
+  background-color: #00ffcc; /* Devient Vert Menthe / Cyan Néon au survol */
+  color: #1b2620;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.8); /* Lueur cyan néon intense */
+}
+
+.cart-badge {
+  background-color: #ef4444;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 8px;
+  font-size: 0.85rem;
+}
+
+/* L'ASIDE QUI S'AFFICHE AU SURVOL */
+.cart-preview-aside {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  width: 300px;
+  background-color: #1e120d; /* Marron panneau de contrôle */
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(251, 191, 36, 0.4);
+  z-index: 100;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.cart-preview-aside h3 {
+  margin-top: 0;
+  color: #facc15;
+  font-family: "Permanent Marker", cursive, sans-serif;
+  border-bottom: 2px solid rgba(251, 191, 36, 0.3);
+  padding-bottom: 8px;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.empty-cart {
+  color: #f5e6d3;
+  text-align: center;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.1rem;
+  margin: 15px 0;
+}
+
+.cart-preview-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 15px 0;
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cart-preview-item {
+  display: flex;
+  justify-content: space-between;
+  color: #fef3c7;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  border-bottom: 1px dashed rgba(245, 230, 211, 0.15);
+  padding-bottom: 4px;
+}
+
+.item-price {
+  color: #fbbf24;
+  font-weight: bold;
+}
+
+.checkout-trigger-btn {
+  width: 100%;
+  background-color: #fbbf24;
+  color: #1c1411;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+}
+
+.checkout-trigger-btn:hover {
+  background-color: #ef4444;
+  color: white;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   MODALE DE RÉCAPITULATIF (AU CLIC)
+   ========================================== */
+.checkout-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.checkout-modal {
+  background-color: #1e120d; /* Marron panneau de contrôle */
+  border: 2px solid #fbbf24;
+  border-radius: 16px;
+  padding: 30px;
+  width: 90%;
+  max-width: 550px; /* Légèrement élargi pour accueillir les boutons du panier confortablement */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  color: #fef3c7;
+  font-family: "Patrick Hand", cursive, sans-serif;
+}
+
+.checkout-modal h2 {
+  color: #facc15;
+  font-family: "Permanent Marker", cursive, sans-serif;
+  text-align: center;
+  border-bottom: 2px dashed rgba(251, 191, 36, 0.3);
+  padding-bottom: 10px;
+  margin-top: 0;
+}
+
+.checkout-modal ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 1.1rem;
+  max-height: 350px;
+  overflow-y: auto; /* Permet de scroller s'il y a beaucoup de plats */
+}
+
+.checkout-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px dashed rgba(245, 230, 211, 0.2);
+  padding-bottom: 8px;
+  gap: 10px;
+}
+
+/* Style des petits boutons d'action (+, -, 🗑️) dans la liste */
+.cart-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.cart-actions button {
+  background-color: #2e1e17;
+  color: #fbbf24;
+  border: 1px solid #fbbf24;
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.cart-actions button:hover {
+  background-color: #fbbf24;
+  color: #1e120d;
+}
+
+/* Bouton "Tout sélectionner / décocher" */
+.select-all-btn {
+  background-color: transparent;
+  color: #00ffcc;
+  border: 1px dashed #00ffcc;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: background-color 0.2s;
+}
+
+.select-all-btn:hover {
+  background-color: rgba(0, 255, 204, 0.1);
+}
+
+/* Conteneur des deux boutons principaux en bas de la modale */
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Style commun pour les deux boutons de la modale */
+.modal-action-btn {
+  flex: 1; /* Partagent exactement la même largeur */
+  padding: 12px 20px;
+  font-family: "Permanent Marker", cursive, sans-serif;
+  font-size: 1.05rem;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  border: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+  text-align: center;
+}
+
+/* Bouton de validation (Vert Poison Néon) */
+.validate-btn {
+  background-color: #39ff14;
+  color: #1b2620;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+}
+
+.validate-btn:hover {
+  filter: brightness(1.15);
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(57, 255, 20, 0.8);
+}
+
+/* Bouton de fermeture (Style sombre / ambré) */
+.close-btn {
+  background-color: #223028;
+  color: #fbbf24;
+  border: 2px solid #fbbf24;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+}
+
+.close-btn:hover {
+  background-color: #2d3f35;
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN (IPAD 11", IPAD 13" & DESKTOP)
+   ========================================== */
+
+/* --- IPAD 11 POUCES & IPAD 13 POUCES (Portait & Petites largeurs : de 768px à 1199px) --- */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .category-section {
+    display: grid;
+    /* 2 colonnes bien équilibrées pour les tablettes */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .category-section h2 {
+    grid-column: 1 / -1; /* Le titre prend toute la largeur au-dessus des 2 colonnes */
+  }
+
+  .dish-selector {
+    max-width: 950px; /* Largeur idéale pour respirer sur tablette */
+  }
+}
+
+/* --- IPAD 13 POUCES (en mode Paysage) & DESKTOP (À partir de 1200px) --- */
+@media (min-width: 1200px) {
+  .category-section {
+    display: grid;
+    /* 3 colonnes pour occuper parfaitement l'espace d'un grand écran ou d'un iPad 13" horizontal */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .category-section h2 {
+    grid-column: 1 / -1;
+  }
+
+  .dish-selector {
+    max-width: 1300px; /* S'élargit confortablement sur grand bureau / tablette géante */
+  }
+}
+
+/* --- TRÈS GRANDS DESKTOPS (À partir de 1600px, optionnel) --- */
+@media (min-width: 1600px) {
+  .category-section {
+    /* Passe à 4 colonnes si l'écran est vraiment très large */
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ==========================================
+   AGENCEMENT EN GRILLE FORCÉ POUR TOUS LES APPAREILS
+   ========================================== */
+
+/* 1. Mobile par défaut : 1 colonne */
+.category-section {
+  background-color: #2d1e18;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.category-section h2 {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  border-bottom: 2px solid rgba(245, 230, 211, 0.15);
+  padding-bottom: 8px;
+}
+
+/* --- AMÉLIORATION ACCESSIBILITÉ MALVOYANTS --- */
+
+/* Titres plus audacieux et grands */
+.dish-card h1,
+.dish-card h2,
+.dish-info h1 {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+}
+
+/* Descriptions plus grandes et plus lisibles */
+.dish-card p,
+.dish-info p {
+  font-size: 1rem !important; /* On évite le texte trop petit */
+  color: #fef3c7 !important; /* Texte beige chaud très lisible sur fond vert vintage */
+}
+
+/* Prix très visible */
+.dish-price {
+  font-size: 1.25rem !important;
+  font-weight: bold;
+}
+
+/* 2. Tablette / iPad (768px à 1199px) : 2 colonnes + cartes réduites */
+/* --- TABLETTE / IPAD 11" & 13" (De 768px à 1199px) : 2 COLONNES + IMAGE AGRANDIE --- */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .category-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .dish-card {
+    padding: 18px !important;
+    border-radius: 22px !important;
+    gap: 12px !important;
+    margin: 6px 0 !important;
+  }
+
+  /* 🖼️ IMAGE À 150px SUR TABLETTE (Bien visible et équilibrée) */
+  .dish-card img,
+  .dish-info img {
+    width: 150px !important;
+    height: 150px !important;
+    border-radius: 15px !important;
+  }
+
+  .dish-card h1,
+  .dish-card h2,
+  .dish-info h1 {
+    font-size: 1.15rem !important;
+  }
+
+  .dish-card p,
+  .dish-info p {
+    font-size: 0.9rem !important;
+  }
+
+  .dish-price {
+    font-size: 1.15rem !important;
+  }
+
+  .cuisson-selector {
+    font-size: 0.85rem !important;
+  }
+
+  .cuisson-selector select {
+    padding: 5px 10px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .dish-card button {
+    padding: 8px 16px !important;
+    font-size: 0.9rem !important;
+  }
+}
+/* 3. Desktop (À partir de 1200px) : 3 colonnes */
+@media (min-width: 1200px) {
+  .category-section {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}

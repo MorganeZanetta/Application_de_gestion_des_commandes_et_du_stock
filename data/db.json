@@ -1,0 +1,1162 @@
+{
+  "category": [
+    {
+      "id": "1",
+      "name": "Fruits & Légumes",
+      "color": "#2ECC71"
+    },
+    {
+      "id": "2",
+      "name": "Viandes, Charcuterie & Volailles",
+      "color": "#E74C3C"
+    },
+    {
+      "id": "3",
+      "name": "Poissons & Fruits de mer",
+      "color": "#3498DB"
+    },
+    {
+      "id": "4",
+      "name": "Pâtes",
+      "color": "#F39C12"
+    },
+    {
+      "id": "5",
+      "name": "Végétarien",
+      "color": "#1ABC9C"
+    },
+    {
+      "id": "6",
+      "name": "Desserts",
+      "color": "#9B59B6"
+    },
+    {
+      "id": "7",
+      "name": "Boissons",
+      "color": "#34495E"
+    }
+  ],
+  "course": [
+    {
+      "id": "1",
+      "name": "Salade César Poulet",
+      "image": "/images/id_1_salade_cesar_poulet.jpeg",
+      "description": "Laitue croquante, poulet rôti tendre, copeaux de parmesan, croûtons dorés et sauce César maison.",
+      "price": 9.5,
+      "category_id": 2,
+      "availability": true
+    },
+    {
+      "id": "2",
+      "name": "Velouté de Potiron aux Châtaignes",
+      "image": "/images/id_2_veloute_potiron_chataignes.jpeg",
+      "description": "Un velouté onctueux de potiron doux, rehaussé de éclats de châtaignes torréfiées.",
+      "price": 8,
+      "category_id": 5,
+      "availability": true
+    },
+    {
+      "id": "3",
+      "name": "Planche de Charcuterie et Fromages",
+      "image": "/images/id_3_planche_charcuterie_fromages.jpeg",
+      "description": "Sélection généreuse de charcuteries fines et de fromages affinés, idéale à partager.",
+      "price": 14,
+      "category_id": 2,
+      "availability": true,
+      "stock": 9
+    },
+    {
+      "id": "4",
+      "name": "Bruschetta Tomates et Mozzarella",
+      "image": "/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
+      "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
+      "price": 8.5,
+      "category_id": 1,
+      "availability": true,
+      "stock": 37
+    },
+    {
+      "id": "33",
+      "name": "Carpaccio de Tomates anciennes et Basilic frais",
+      "image": "/images/id_33_carpaccio_tomates_basilic.jpg",
+      "description": "Fines tranches de tomates anciennes colorées, huile d'olive extra vierge et feuilles de basilic frais.",
+      "price": 8,
+      "category_id": 1,
+      "availability": true,
+      "stock": 8
+    },
+    {
+      "id": "34",
+      "name": "Gaspacho Andalou et Croûtons à l'Ail",
+      "image": "/images/id_34_gaspacho.jpeg",
+      "description": "Soupe froide rafraîchissante à base de tomates, poivrons et concombre, servie avec ses croûtons aillés.",
+      "price": 7.5,
+      "category_id": 1,
+      "availability": true
+    },
+    {
+      "id": "35",
+      "name": "Wok de Légumes croquants au Soja",
+      "image": "/images/id_35_wok_legumes.jpeg",
+      "description": "Légumes de saison sautés au wok, relevés d'une sauce soja parfumée et de graines de sésame.",
+      "price": 13.5,
+      "category_id": 1,
+      "availability": true
+    },
+    {
+      "id": "36",
+      "name": "Tian de Légumes du Soleil gratiné",
+      "image": "/images/id_36_tian.jpeg",
+      "description": "Courgettes, tomates et aubergines rôties au four, nappées d'huile d'olive et de mozzarella gratinée.",
+      "price": 14,
+      "category_id": 1,
+      "availability": true
+    },
+    {
+      "id": "5",
+      "name": "Tartare de Bœuf et Frites",
+      "image": "/images/id_5_tartare_boeuf_et_frites.jpeg",
+      "description": "Viande de bœuf fraîchement coupée au couteau, assaisonnée à la perfection, servie avec des frites maison.",
+      "price": 17,
+      "category_id": 2,
+      "availability": true
+    },
+    {
+      "id": "6",
+      "name": "Côte de Bœuf Grillée (pour 2 pers.)",
+      "image": "/images/id_6_cote_de_boeuf.jpg",
+      "description": "Belle pièce de bœuf tendre et juteuse grillée au feu de bois, parfaite pour les amateurs de viande.",
+      "price": 42,
+      "category_id": 2,
+      "availability": true
+    },
+    {
+      "id": "7",
+      "name": "Magret de Canard au Miel et Épices",
+      "image": "/images/id_7_magret_de_canard_miel_epices.jpg",
+      "description": "Magret de canard rosé, laqué au miel et subtilement relevé d'épices douces.",
+      "price": 18.5,
+      "category_id": 2,
+      "availability": true
+    },
+    {
+      "id": "8",
+      "name": "Tournedos Rossini",
+      "image": "/images/id_8_tournedos_rossini.webp",
+      "description": "Tendre pavé de bœuf surmonté d'une tranche de foie gras poêlé et de sa sauce aux truffes.",
+      "price": 24.5,
+      "category_id": 2,
+      "availability": true
+    },
+    {
+      "id": "9",
+      "name": "Fish and Chips Maison",
+      "image": "/images/id_9_fish_and_chips.jpg.webp",
+      "description": "Filet de poisson frais enrobé d'une pâte à frire croustillante, servi avec des frites et une sauce tartare.",
+      "price": 14.5,
+      "category_id": 3,
+      "availability": true
+    },
+    {
+      "id": "10",
+      "name": "Tartare de Thon Avocat et Mangue",
+      "image": "/images/id_10_tartare_de_thon_et_mangue.webp",
+      "description": "Alliance fraîche et exotique de dés de thon frais, avocat fondant et mangue sucrée.",
+      "price": 17.5,
+      "category_id": 3,
+      "availability": true
+    },
+    {
+      "id": "11",
+      "name": "Moules-Frites à la Crème",
+      "image": "/images/id_11_moules_frites.png",
+      "description": "Moules fraîches cuisinées dans une sauce crémeuse au vin blanc et échalotes, servies avec des frites.",
+      "price": 15,
+      "category_id": 3,
+      "availability": true
+    },
+    {
+      "id": "12",
+      "name": "Gambas Rôties à l'Ail et au Piment doux",
+      "image": "/images/id_12_gambas_roties_et_piment_doux.jpg",
+      "description": "Gambas juteuses sautées à l'ail, persil et une touche de piment doux pour relever le tout.",
+      "price": 19,
+      "category_id": 3,
+      "availability": true
+    },
+    {
+      "id": "13",
+      "name": "Linguine alle Vongole",
+      "image": "/images/id_13_linguine_alle_vongole.jpg",
+      "description": "Linguine fraîches sautées aux palourdes, ail, vin blanc, persil et huile d'olive.",
+      "price": 16.5,
+      "category_id": 4,
+      "availability": true
+    },
+    {
+      "id": "14",
+      "name": "Linguine à l'Encre de Seiche et Crevettes",
+      "image": "/images/id_14_linguine_encre_de_seiche_et_crevettes.webp",
+      "description": "Pâtes artisanales à l'encre de seiche accompagnées de délicieuses crevettes sautées.",
+      "price": 18,
+      "category_id": 4,
+      "availability": true
+    },
+    {
+      "id": "15",
+      "name": "Tagliatelle Fraîches poêlées au Foie Gras",
+      "image": "/images/id_15_tagliatelle_foie_gras.jpg",
+      "description": "Tagliatelle fraîches enrobées d'une sauce veloutée et de morceaux de foie gras poêlé.",
+      "price": 19,
+      "category_id": 4,
+      "availability": true
+    },
+    {
+      "id": "16",
+      "name": "Penne all'Arrabbiata",
+      "image": "/images/id_16_penne_all_arrabbiata.jpg",
+      "description": "Penne al dente dans une sauce tomate relevée à l'ail, aux piments et au persil frais.",
+      "price": 12,
+      "category_id": 4,
+      "availability": true
+    },
+    {
+      "id": "17",
+      "name": "Risotto aux Champignons des Bois",
+      "image": "/images/id_17_risotto_aux_champignons_des_bois.webp",
+      "description": "Risotto crémeux lié au parmesan et généreusement garni de champignons des bois sautés.",
+      "price": 15,
+      "category_id": 5,
+      "availability": true
+    },
+    {
+      "id": "18",
+      "name": "Poke Bowl Avocat et Tofu",
+      "image": "/images/id_18_poke_bowl_avocat_tofu.jpeg",
+      "description": "Base de riz vinaigré, dés de tofu mariné, avocat, edamame et crudités croquantes.",
+      "price": 14,
+      "category_id": 5,
+      "availability": true
+    },
+    {
+      "id": "19",
+      "name": "Burger Végétarien Steak de Lentilles",
+      "image": "/images/id_19_burger_vegetarien.jpeg",
+      "description": "Pain brioché moelleux, steak savoureux à base de lentilles et légumes, crudités et sauce maison.",
+      "price": 13,
+      "category_id": 5,
+      "availability": true
+    },
+    {
+      "id": "20",
+      "name": "Lasagnes Végétariennes aux Légumes du Soleil",
+      "image": "/images/id_20_lasagnes_vegetariennes.jpeg",
+      "description": "Pâtes en layers, ratatouille de légumes fondants, sauce tomate maison et béchamel gratinée.",
+      "price": 14.5,
+      "category_id": 5,
+      "availability": true
+    },
+    {
+      "id": "21",
+      "name": "Tiramisu Traditionnel",
+      "image": "/images/id_21_tiramisu.jpeg",
+      "description": "L'incontournable dessert italien aux biscuits imbibés de café, mascarpone onctueux et cacao.",
+      "price": 6.5,
+      "category_id": 6,
+      "availability": true
+    },
+    {
+      "id": "22",
+      "name": "Fondant au Chocolat",
+      "image": "/images/id_22_fondant.jpeg",
+      "description": "Gâteau au chocolat intense avec un cœur chaud et coulant, servi avec une boule de glace vanille.",
+      "price": 7,
+      "category_id": 6,
+      "availability": true
+    },
+    {
+      "id": "23",
+      "name": "Tarte Citron Meringuée",
+      "image": "/images/id_23_tarte_citron.jpeg",
+      "description": "Pâte sablée croustillante, crème de citron acidulée et dôme de meringue légère torréfiée.",
+      "price": 6.8,
+      "category_id": 6,
+      "availability": true
+    },
+    {
+      "id": "24",
+      "name": "Café Gourmand",
+      "image": "/images/id_24_cafe_gourmand.jpg",
+      "description": "Un espresso accompagné d'une sélection de mini-desserts de la maison.",
+      "price": 8.5,
+      "category_id": 6,
+      "availability": true
+    },
+    {
+      "id": "25",
+      "name": "Liptonic (33cl)",
+      "image": "/images/id_25_liptonic.webp",
+      "description": "Boisson rafraîchissante pétillante au thé et aux fruits.",
+      "price": 4,
+      "category_id": 7,
+      "availability": true
+    },
+    {
+      "id": "26",
+      "name": "Ice Tea Pêche (33cl)",
+      "image": "/images/id_26_ice_tea_peche.jpg",
+      "description": "Thé glacé désaltérant au délicieux goût de pêche.",
+      "price": 4,
+      "category_id": 7,
+      "availability": true
+    },
+    {
+      "id": "27",
+      "name": "Jus d'Orange Pressé",
+      "image": "/images/id_27_jus_d_orange.jpeg",
+      "description": "Jus 100% pur fruit, pressé à la minute pour un maximum de vitamines.",
+      "price": 5,
+      "category_id": 7,
+      "availability": true
+    },
+    {
+      "id": "28",
+      "name": "Nectar d'Abricot",
+      "image": "/images/id_28_nectar_abricot.jpeg",
+      "description": "Boisson fruitée, douce et veloutée à l'abricot.",
+      "price": 4.5,
+      "category_id": 7,
+      "availability": true
+    },
+    {
+      "id": "29",
+      "name": "Bière Locale (33cl)",
+      "image": "/images/id_29_bierre_locale.jpeg",
+      "description": "Bière artisanale brassée localement avec caractère.",
+      "price": 5,
+      "category_id": 7,
+      "availability": true
+    },
+    {
+      "id": "30",
+      "name": "Verre de Vin Rouge (Bordeaux)",
+      "image": "/public/images/id_30_verre_vin_rouge.jpeg",
+      "description": "Vin rouge charpenté aux notes de fruits rouges et d'épices.",
+      "price": 5.5,
+      "category_id": 7,
+      "availability": true
+    },
+    {
+      "id": "31",
+      "name": "Verre de Vin Blanc (Chardonnay)",
+      "image": "/public/images/id_31_verre_vin_blanc_chardonnay.jpg",
+      "description": "Vin blanc sec et élégant, aux arômes subtils de fruits à chair blanche.",
+      "price": 5.5,
+      "category_id": 7,
+      "availability": true
+    },
+    {
+      "id": "32",
+      "name": "Eau Minérale Plate Saint Georges (75cl)",
+      "image": "/images/id_32_eau_plate_st_george.webp",
+      "description": "Bouteille d'eau minérale plate fraîche et pure.",
+      "price": 4,
+      "category_id": 7,
+      "availability": true
+    }
+  ],
+  "recipe_composition": [
+    {
+      "id": "1",
+      "course_id": 1,
+      "ingredient_id": 1
+    },
+    {
+      "id": "2",
+      "course_id": 1,
+      "ingredient_id": 2
+    },
+    {
+      "id": "3",
+      "course_id": 2,
+      "ingredient_id": 3
+    },
+    {
+      "id": "4",
+      "course_id": 2,
+      "ingredient_id": 4
+    },
+    {
+      "id": "5",
+      "course_id": 3,
+      "ingredient_id": 5
+    },
+    {
+      "id": "6",
+      "course_id": 3,
+      "ingredient_id": 6
+    },
+    {
+      "id": "7",
+      "course_id": 4,
+      "ingredient_id": 7
+    },
+    {
+      "id": "8",
+      "course_id": 4,
+      "ingredient_id": 8
+    },
+    {
+      "id": "9",
+      "course_id": 4,
+      "ingredient_id": 9
+    },
+    {
+      "id": "10",
+      "course_id": 5,
+      "ingredient_id": 10
+    },
+    {
+      "id": "11",
+      "course_id": 5,
+      "ingredient_id": 11
+    },
+    {
+      "id": "12",
+      "course_id": 6,
+      "ingredient_id": 12
+    },
+    {
+      "id": "13",
+      "course_id": 7,
+      "ingredient_id": 13
+    },
+    {
+      "id": "14",
+      "course_id": 7,
+      "ingredient_id": 14
+    },
+    {
+      "id": "15",
+      "course_id": 8,
+      "ingredient_id": 15
+    },
+    {
+      "id": "16",
+      "course_id": 8,
+      "ingredient_id": 16
+    },
+    {
+      "id": "17",
+      "course_id": 9,
+      "ingredient_id": 17
+    },
+    {
+      "id": "18",
+      "course_id": 9,
+      "ingredient_id": 11
+    },
+    {
+      "id": "19",
+      "course_id": 10,
+      "ingredient_id": 18
+    },
+    {
+      "id": "20",
+      "course_id": 10,
+      "ingredient_id": 19
+    },
+    {
+      "id": "21",
+      "course_id": 10,
+      "ingredient_id": 20
+    },
+    {
+      "id": "22",
+      "course_id": 11,
+      "ingredient_id": 21
+    },
+    {
+      "id": "23",
+      "course_id": 11,
+      "ingredient_id": 22
+    },
+    {
+      "id": "24",
+      "course_id": 11,
+      "ingredient_id": 11
+    },
+    {
+      "id": "25",
+      "course_id": 12,
+      "ingredient_id": 23
+    },
+    {
+      "id": "26",
+      "course_id": 12,
+      "ingredient_id": 24
+    },
+    {
+      "id": "27",
+      "course_id": 12,
+      "ingredient_id": 25
+    },
+    {
+      "id": "28",
+      "course_id": 13,
+      "ingredient_id": 26
+    },
+    {
+      "id": "29",
+      "course_id": 13,
+      "ingredient_id": 27
+    },
+    {
+      "id": "30",
+      "course_id": 14,
+      "ingredient_id": 26
+    },
+    {
+      "id": "31",
+      "course_id": 14,
+      "ingredient_id": 50
+    },
+    {
+      "id": "32",
+      "course_id": 14,
+      "ingredient_id": 51
+    },
+    {
+      "id": "33",
+      "course_id": 15,
+      "ingredient_id": 28
+    },
+    {
+      "id": "34",
+      "course_id": 15,
+      "ingredient_id": 16
+    },
+    {
+      "id": "35",
+      "course_id": 16,
+      "ingredient_id": 29
+    },
+    {
+      "id": "36",
+      "course_id": 17,
+      "ingredient_id": 30
+    },
+    {
+      "id": "37",
+      "course_id": 17,
+      "ingredient_id": 31
+    },
+    {
+      "id": "38",
+      "course_id": 18,
+      "ingredient_id": 19
+    },
+    {
+      "id": "39",
+      "course_id": 18,
+      "ingredient_id": 32
+    },
+    {
+      "id": "40",
+      "course_id": 19,
+      "ingredient_id": 32
+    },
+    {
+      "id": "41",
+      "course_id": 20,
+      "ingredient_id": 33
+    },
+    {
+      "id": "42",
+      "course_id": 20,
+      "ingredient_id": 34
+    },
+    {
+      "id": "43",
+      "course_id": 21,
+      "ingredient_id": 35
+    },
+    {
+      "id": "44",
+      "course_id": 22,
+      "ingredient_id": 36
+    },
+    {
+      "id": "45",
+      "course_id": 23,
+      "ingredient_id": 37
+    },
+    {
+      "id": "46",
+      "course_id": 23,
+      "ingredient_id": 38
+    },
+    {
+      "id": "47",
+      "course_id": 24,
+      "ingredient_id": 39
+    },
+    {
+      "id": "48",
+      "course_id": 25,
+      "ingredient_id": 40
+    },
+    {
+      "id": "49",
+      "course_id": 26,
+      "ingredient_id": 41
+    },
+    {
+      "id": "50",
+      "course_id": 27,
+      "ingredient_id": 42
+    },
+    {
+      "id": "51",
+      "course_id": 28,
+      "ingredient_id": 43
+    },
+    {
+      "id": "52",
+      "course_id": 29,
+      "ingredient_id": 44
+    },
+    {
+      "id": "53",
+      "course_id": 30,
+      "ingredient_id": 45
+    },
+    {
+      "id": "54",
+      "course_id": 31,
+      "ingredient_id": 46
+    },
+    {
+      "id": "55",
+      "course_id": 32,
+      "ingredient_id": 47
+    },
+    {
+      "id": "56",
+      "course_id": 33,
+      "ingredient_id": 8
+    },
+    {
+      "id": "57",
+      "course_id": 33,
+      "ingredient_id": 48
+    },
+    {
+      "id": "58",
+      "course_id": 34,
+      "ingredient_id": 8
+    },
+    {
+      "id": "59",
+      "course_id": 34,
+      "ingredient_id": 24
+    },
+    {
+      "id": "60",
+      "course_id": 35,
+      "ingredient_id": 49
+    },
+    {
+      "id": "61",
+      "course_id": 36,
+      "ingredient_id": 33
+    }
+  ],
+  "ingredient": [
+    {
+      "id": "1",
+      "name": "Poulet",
+      "quantity": 24,
+      "unit": "kg",
+      "alert_threshold": 5,
+      "dish_mapping": "Salade César Poulet"
+    },
+    {
+      "id": "2",
+      "name": "Salade / Laitue",
+      "quantity": 24,
+      "unit": "sachets",
+      "alert_threshold": 8,
+      "dish_mapping": "Salade César Poulet"
+    },
+    {
+      "id": "3",
+      "name": "Potiron",
+      "quantity": 15,
+      "unit": "kg",
+      "alert_threshold": 4,
+      "dish_mapping": "Velouté de Potiron aux Châtaignes"
+    },
+    {
+      "id": "4",
+      "name": "Châtaignes",
+      "quantity": 10,
+      "unit": "kg",
+      "alert_threshold": 3,
+      "dish_mapping": "Velouté de Potiron aux Châtaignes"
+    },
+    {
+      "id": "5",
+      "name": "Charcuterie",
+      "quantity": 25,
+      "unit": "portions",
+      "alert_threshold": 6,
+      "dish_mapping": "Planche de Charcuterie et Fromages"
+    },
+    {
+      "id": "6",
+      "name": "Fromages",
+      "quantity": 25,
+      "unit": "portions",
+      "alert_threshold": 6,
+      "dish_mapping": "Planche de Charcuterie et Fromages"
+    },
+    {
+      "id": "7",
+      "name": "Pain bruschetta",
+      "quantity": 25,
+      "unit": "unités",
+      "alert_threshold": 5,
+      "dish_mapping": "Bruschetta Tomates et Mozzarella"
+    },
+    {
+      "id": "8",
+      "name": "Tomates",
+      "quantity": 32,
+      "unit": "kg",
+      "alert_threshold": 10,
+      "dish_mapping": "Bruschetta Tomates et Mozzarella, Carpaccio de Tomates anciennes et Basilic frais, Gaspacho Andalou et Croûtons à l'Ail"
+    },
+    {
+      "id": "9",
+      "name": "Mozzarella",
+      "quantity": 28,
+      "unit": "boules",
+      "alert_threshold": 8,
+      "dish_mapping": "Bruschetta Tomates et Mozzarella"
+    },
+    {
+      "id": "10",
+      "name": "Viande de bœuf tartare",
+      "quantity": 20,
+      "unit": "kg",
+      "alert_threshold": 5,
+      "dish_mapping": "Tartare de Bœuf et Frites"
+    },
+    {
+      "id": "11",
+      "name": "Frites",
+      "quantity": 50,
+      "unit": "portions",
+      "alert_threshold": 12,
+      "dish_mapping": "Tartare de Bœuf et Frites, Fish and Chips Maison, Moules-Frites à la Crème"
+    },
+    {
+      "id": "12",
+      "name": "Côte de bœuf (2 pers.)",
+      "quantity": 10,
+      "unit": "unités",
+      "alert_threshold": 3,
+      "dish_mapping": "Côte de Bœuf Grillée (pour 2 pers.)"
+    },
+    {
+      "id": "13",
+      "name": "Magret de canard",
+      "quantity": 20,
+      "unit": "unités",
+      "alert_threshold": 5,
+      "dish_mapping": "Magret de Canard au Miel et Épices"
+    },
+    {
+      "id": "14",
+      "name": "Miel",
+      "quantity": 15,
+      "unit": "bouteilles",
+      "alert_threshold": 4,
+      "dish_mapping": "Magret de Canard au Miel et Épices"
+    },
+    {
+      "id": "15",
+      "name": "Filet de bœuf",
+      "quantity": 15,
+      "unit": "kg",
+      "alert_threshold": 4,
+      "dish_mapping": "Tournedos Rossini"
+    },
+    {
+      "id": "16",
+      "name": "Foie gras",
+      "quantity": 20,
+      "unit": "tranches",
+      "alert_threshold": 5,
+      "dish_mapping": "Tournedos Rossini, Tagliatelles Fraîches poêlées au Foie Gras"
+    },
+    {
+      "id": "17",
+      "name": "Filet de poisson blanc",
+      "quantity": 20,
+      "unit": "filets",
+      "alert_threshold": 5,
+      "dish_mapping": "Fish and Chips Maison"
+    },
+    {
+      "id": "18",
+      "name": "Thon frais",
+      "quantity": 15,
+      "unit": "kg",
+      "alert_threshold": 4,
+      "dish_mapping": "Tartare de Thon Avocat et Mangue"
+    },
+    {
+      "id": "19",
+      "name": "Avocat",
+      "quantity": 25,
+      "unit": "unités",
+      "alert_threshold": 6,
+      "dish_mapping": "Tartare de Thon Avocat et Mangue, Poke Bowl Avocat et Tofu"
+    },
+    {
+      "id": "20",
+      "name": "Mangue",
+      "quantity": 15,
+      "unit": "unités",
+      "alert_threshold": 4,
+      "dish_mapping": "Tartare de Thon Avocat et Mangue"
+    },
+    {
+      "id": "21",
+      "name": "Moules",
+      "quantity": 25,
+      "unit": "kg",
+      "alert_threshold": 6,
+      "dish_mapping": "Moules-Frites à la Crème"
+    },
+    {
+      "id": "22",
+      "name": "Crème fraîche",
+      "quantity": 25,
+      "unit": "litres",
+      "alert_threshold": 6,
+      "dish_mapping": "Moules-Frites à la Crème"
+    },
+    {
+      "id": "23",
+      "name": "Gambas",
+      "quantity": 30,
+      "unit": "portions",
+      "alert_threshold": 8,
+      "dish_mapping": "Gambas Rôties à l'Ail et au Piment doux, Linguine à l'Encre de Seiche et Crevettes"
+    },
+    {
+      "id": "24",
+      "name": "Ail",
+      "quantity": 20,
+      "unit": "filets",
+      "alert_threshold": 5,
+      "dish_mapping": "Gambas Rôties à l'Ail et au Piment doux, Gaspacho Andalou et Croûtons à l'Ail"
+    },
+    {
+      "id": "25",
+      "name": "Piment doux",
+      "quantity": 20,
+      "unit": "sachets",
+      "alert_threshold": 5,
+      "dish_mapping": "Gambas Rôties à l'Ail et au Piment doux"
+    },
+    {
+      "id": "26",
+      "name": "Linguine",
+      "quantity": 25,
+      "unit": "paquets",
+      "alert_threshold": 6,
+      "dish_mapping": "Linguine alle Vongole, Linguine à l'Encre de Seiche et Crevettes"
+    },
+    {
+      "id": "27",
+      "name": "Palourdes",
+      "quantity": 15,
+      "unit": "kg",
+      "alert_threshold": 4,
+      "dish_mapping": "Linguine alle Vongole"
+    },
+    {
+      "id": "28",
+      "name": "Tagliatelles fraîches",
+      "quantity": 20,
+      "unit": "paquets",
+      "alert_threshold": 5,
+      "dish_mapping": "Tagliatelles Fraîches poêlées au Foie Gras"
+    },
+    {
+      "id": "29",
+      "name": "Penne",
+      "quantity": 25,
+      "unit": "paquets",
+      "alert_threshold": 6,
+      "dish_mapping": "Penne all'Arrabbiata"
+    },
+    {
+      "id": "30",
+      "name": "Riz",
+      "quantity": 25,
+      "unit": "kg",
+      "alert_threshold": 6,
+      "dish_mapping": "Risotto aux Champignons des Bois"
+    },
+    {
+      "id": "31",
+      "name": "Champignons des bois",
+      "quantity": 20,
+      "unit": "kg",
+      "alert_threshold": 5,
+      "dish_mapping": "Risotto aux Champignons des Bois"
+    },
+    {
+      "id": "32",
+      "name": "Tofu",
+      "quantity": 15,
+      "unit": "blocs",
+      "alert_threshold": 4,
+      "dish_mapping": "Poke Bowl Avocat et Tofu"
+    },
+    {
+      "id": "33",
+      "name": "Légumes du soleil",
+      "quantity": 20,
+      "unit": "kg",
+      "alert_threshold": 5,
+      "dish_mapping": "Lasagnes Végétariennes aux Légumes du Soleil, Tian de Légumes du Soleil gratiné"
+    },
+    {
+      "id": "34",
+      "name": "Plaques de lasagnes",
+      "quantity": 15,
+      "unit": "paquets",
+      "alert_threshold": 4,
+      "dish_mapping": "Lasagnes Végétariennes aux Légumes du Soleil"
+    },
+    {
+      "id": "35",
+      "name": "Mascarpone et biscuits (Tiramisu)",
+      "quantity": 25,
+      "unit": "portions",
+      "alert_threshold": 6,
+      "dish_mapping": "Tiramisu Traditionnel"
+    },
+    {
+      "id": "36",
+      "name": "Chocolat",
+      "quantity": 25,
+      "unit": "tablettes",
+      "alert_threshold": 6,
+      "dish_mapping": "Fondant au Chocolat"
+    },
+    {
+      "id": "37",
+      "name": "Citrons",
+      "quantity": 20,
+      "unit": "kg",
+      "alert_threshold": 5,
+      "dish_mapping": "Tarte Citron Meringuée"
+    },
+    {
+      "id": "38",
+      "name": "Pâte sablée",
+      "quantity": 20,
+      "unit": "rouleaux",
+      "alert_threshold": 5,
+      "dish_mapping": "Tarte Citron Meringuée"
+    },
+    {
+      "id": "39",
+      "name": "Café et mignardises",
+      "quantity": 30,
+      "unit": "portions",
+      "alert_threshold": 8,
+      "dish_mapping": "Café Gourmand"
+    },
+    {
+      "id": "40",
+      "name": "Liptonic (33cl)",
+      "quantity": 30,
+      "unit": "canettes",
+      "alert_threshold": 8,
+      "dish_mapping": "Liptonic (33cl)"
+    },
+    {
+      "id": "41",
+      "name": "Ice Tea Pêche (33cl)",
+      "quantity": 30,
+      "unit": "canettes",
+      "alert_threshold": 8,
+      "dish_mapping": "Ice Tea Pêche (33cl)"
+    },
+    {
+      "id": "42",
+      "name": "Oranges (pour jus pressé)",
+      "quantity": 30,
+      "unit": "kg",
+      "alert_threshold": 8,
+      "dish_mapping": "Jus d'Orange Pressé"
+    },
+    {
+      "id": "43",
+      "name": "Nectar d'abricot",
+      "quantity": 25,
+      "unit": "bouteilles",
+      "alert_threshold": 6,
+      "dish_mapping": "Nectar d'Abricot"
+    },
+    {
+      "id": "44",
+      "name": "Bière locale (33cl)",
+      "quantity": 30,
+      "unit": "bouteilles",
+      "alert_threshold": 8,
+      "dish_mapping": "Bière Locale (33cl)"
+    },
+    {
+      "id": "45",
+      "name": "Vin rouge - Bordeaux",
+      "quantity": 20,
+      "unit": "bouteilles",
+      "alert_threshold": 5,
+      "dish_mapping": "Verre de Vin Rouge (Bordeaux)"
+    },
+    {
+      "id": "46",
+      "name": "Vin blanc - Chardonnay",
+      "quantity": 20,
+      "unit": "bouteilles",
+      "alert_threshold": 5,
+      "dish_mapping": "Verre de Vin Blanc (Chardonnay)"
+    },
+    {
+      "id": "47",
+      "name": "Eau minérale plate Saint Georges (75cl)",
+      "quantity": 40,
+      "unit": "bouteilles",
+      "alert_threshold": 10,
+      "dish_mapping": "Eau Minérale Plate Saint Georges (75cl)"
+    },
+    {
+      "id": "48",
+      "name": "Basilic frais",
+      "quantity": 9,
+      "unit": "bouquets",
+      "alert_threshold": 3,
+      "dish_mapping": "Carpaccio de Tomates anciennes et Basilic frais"
+    },
+    {
+      "id": "49",
+      "name": "Légumes pour Wok (Pousses de soja, poivrons, carottes)",
+      "quantity": 20,
+      "unit": "kg",
+      "alert_threshold": 5,
+      "dish_mapping": "Wok de Légumes croquants au Soja"
+    },
+    {
+      "id": "50",
+      "name": "Encre de Seiche",
+      "quantity": 20,
+      "unit": "kg",
+      "alert_threshold": 5,
+      "dish_mapping": "Linguine à l'Encre de Seiche et Crevettes"
+    },
+    {
+      "id": "51",
+      "name": "Crevettes",
+      "quantity": 20,
+      "unit": "kg",
+      "alert_threshold": 5,
+      "dish_mapping": "Linguine à l'Encre de Seiche et Crevettes"
+    }
+  ],
+  "table": [
+    {
+      "id": "1",
+      "number": 1,
+      "capacity": 4,
+      "status": "libre"
+    },
+    {
+      "id": "2",
+      "number": 2,
+      "capacity": 2,
+      "status": "occupee"
+    },
+    {
+      "id": "3",
+      "number": 3,
+      "capacity": 4,
+      "status": "reservee"
+    },
+    {
+      "id": "4",
+      "number": 4,
+      "capacity": 2,
+      "status": "occupee"
+    }
+  ],
+  "order": [
+    {
+      "id": "1",
+      "number": "CMD-001",
+      "table_id": 2,
+      "status": "en_cours",
+      "total_amount": 23.5
+    }
+  ],
+  "job": [
+    {
+      "id": "1",
+      "title": "Gérant"
+    },
+    {
+      "id": "2",
+      "title": "Serveur"
+    },
+    {
+      "id": "3",
+      "title": "Chef Cuisinier"
+    },
+    {
+      "id": "4",
+      "title": "Commis de Cuisine"
+    }
+  ],
+  "user": [
+    {
+      "id": "1",
+      "last_name": "Dupont",
+      "first_name": "Jean",
+      "email": "jean@restaurant.com",
+      "job_id": 2
+    },
+    {
+      "id": "2",
+      "last_name": "Martin",
+      "first_name": "Sophie",
+      "email": "sophie@restaurant.com",
+      "job_id": 3
+    },
+    {
+      "id": "3",
+      "last_name": "Bernard",
+      "first_name": "Lucas",
+      "email": "lucas@restaurant.com",
+      "job_id": 1
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
