@@ -1,0 +1,183 @@
+/* ============================================================================
+   SERVICEPAGE.CSS — STYLE SPÉCIFIQUE POUR L'ESPACE SERVICE & SALLE
+   Harmonisé avec l'écran d'archives et le thème rétro-gourmand du projet
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+1. CONTENEURS PRINCIPAUX ET MISE EN PAGE GLOBALE
+   ---------------------------------------------------------------------------- */
+
+/* Conteneur principal de la page service (espacements et largeur maximale) */
+.service-container {
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  color: #fef3c7;
+}
+
+/* Titre principal de la section service (typographie rétro et lueur jaune) */
+.service-container h2 {
+  font-family: "Permanent Marker", cursive, sans-serif;
+  color: #facc15;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+  text-align: center;
+  border-bottom: 2px dashed rgba(251, 191, 36, 0.3);
+  padding-bottom: 12px;
+}
+
+/* Enveloppe pleine hauteur pour la page service (fond sombre et immersif) */
+.service-page-wrapper {
+  background-color: #120b08;
+  min-height: 100vh;
+  padding: 20px 0;
+}
+
+/* ----------------------------------------------------------------------------
+   2. GRILLE ET CARTES INDIVIDUELLES DE SERVICE
+   ---------------------------------------------------------------------------- */
+
+/* Grille responsive d'affichage des cartes de service centrées et resserrées */
+.service-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Carte individuelle représentant une table ou une commande en service */
+.service-card {
+  background-color: #1e120d;
+  border: 2px solid rgba(251, 191, 36, 0.3);
+  border-radius: 16px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Effet de lévitation au survol d'une carte de service */
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(251, 191, 36, 0.25);
+  border-color: #fbbf24;
+}
+
+/* En-tête de la carte service (numéro de commande / table) */
+.service-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed rgba(251, 191, 36, 0.2);
+  padding-bottom: 8px;
+}
+
+.service-card-header h3 {
+  margin: 0;
+  font-family: "Permanent Marker", cursive, sans-serif;
+  color: #facc15;
+  font-size: 1.2rem;
+}
+
+/* ----------------------------------------------------------------------------
+   3. LISTE DES ARTICLES DANS LA CARTE SERVICE
+   ---------------------------------------------------------------------------- */
+
+/* Conteneur de la liste des articles (fond sombre contrasté) */
+.service-items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: #150d0a;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* Ligne individuelle d'un article dans la liste */
+.service-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  border-bottom: 1px dashed rgba(245, 230, 211, 0.1);
+  padding-bottom: 4px;
+}
+
+/* Supprime la bordure sur le dernier élément de la liste */
+.service-item-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Indication de la cuisson sélectionnée pour le plat */
+.item-cuisson {
+  font-size: 0.85rem;
+  color: #ef4444;
+  font-weight: bold;
+}
+
+/* ----------------------------------------------------------------------------
+   4. GROUPE DE BOUTONS D'ACTION (Servir / Encaisser)
+   ---------------------------------------------------------------------------- */
+
+/* Conteneur des boutons d'action en bas de carte */
+.service-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  border-top: 1px dashed rgba(251, 191, 36, 0.3);
+  padding-top: 12px;
+}
+
+/* Bouton d'action général de service */
+.service-action-btn {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  font-family: "Permanent Marker", cursive, sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+/* Bouton : Marquer comme Servi (vert néon / sombre) */
+.serve-btn {
+  background-color: #1b2620;
+  color: #39ff14;
+  border-color: #39ff14;
+}
+
+.serve-btn:hover {
+  background-color: #39ff14;
+  color: #121212;
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
+}
+
+/* Bouton : Encaisser & Libérer (jaune doré / sombre) */
+.pay-btn {
+  background-color: #1b2620;
+  color: #fbbf24;
+  border-color: #fbbf24;
+}
+
+.pay-btn:hover {
+  background-color: #fbbf24;
+  color: #121212;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+}

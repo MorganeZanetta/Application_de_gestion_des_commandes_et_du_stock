@@ -1,0 +1,84 @@
+/* ==========================================================================
+   NotFound.css - Style pour la page 404
+   Harmonisé avec le thème sombre / rétro-gourmand du restaurant
+   ========================================================================== */
+
+/* Conteneur principal de la page (centrage parfait) */
+.not-found-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1b2620;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Bloc de contenu centré avec Patrick Hand par défaut */
+.not-found-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: "Patrick Hand", cursive, sans-serif;
+}
+
+/* Titre 404 massif en Permanent Marker (taille forcée et optimisée) */
+.not-found-content h1,
+.not-found-title {
+  font-family: "Permanent Marker", cursive, sans-serif !important;
+  font-size: 12rem !important;
+  line-height: 0.9 !important;
+  margin: 0 0 20px 0 !important;
+  color: #ef4444 !important;
+  text-shadow: 0 0 40px rgba(239, 68, 68, 0.9) !important;
+}
+
+/* Phrase humoristique style Rick et Morty */
+.rick-quote {
+  font-size: 1.6rem; /* Légèrement agrandie car Patrick Hand taille un peu petit */
+  color: #ffffff;
+  max-width: 600px;
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+}
+
+/* Lien tapé par l'utilisateur (style portail interdimensionnel) */
+.rick-quote code {
+  font-family: "Fira Code", "Courier New", monospace;
+  font-size: 1.2rem;
+  color: #00ffcc;
+  background: rgba(0, 255, 204, 0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* Sous-titre explicatif */
+.rick-sub {
+  font-size: 1.25rem;
+  color: #8c9ba5;
+  margin: 0 0 2rem 0;
+}
+
+/* Bouton de retour à l'accueil */
+.home-btn {
+  font-family: inherit; /* Hérite de Patrick Hand */
+  padding: 12px 28px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #1b2620;
+  background-color: #39ff14;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.home-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(57, 255, 20, 0.7);
+}

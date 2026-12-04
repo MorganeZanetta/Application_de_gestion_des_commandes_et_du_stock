@@ -1,21 +1,46 @@
 <!doctype html>
+<!-- Déclaration du type de document HTML5 -->
 <html lang="en">
   <head>
+    <!-- Encodage des caractères en UTF-8 pour supporter les accents et symboles -->
     <meta charset="UTF-8" />
+
+    <!-- ==================================================================
+       1. FEUILLES DE STYLE CSS (Feuilles de styles globales de chaque page)
+       ================================================================== -->
     <link rel="stylesheet" href="/src/pages/OrderPage.css" />
+    <link rel="stylesheet" href="/src/pages/TablePage.css" />
+    <link rel="stylesheet" href="/src/pages/UserPage.css" />
     <link rel="stylesheet" href="/src/pages/KitchenPage.css" />
     <link rel="stylesheet" href="/src/pages/ServicePage.css" />
     <link rel="stylesheet" href="/src/pages/StockPage.css" />
+    <link rel="stylesheet" href="/src/pages/ArchivePage.css" />
+    <link rel="stylesheet" href="/src/pages/NotFoundPage.css" />
+
+    <!-- Icône (Favicon) SVG de l'application affichée dans l'onglet du navigateur -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- ==================================================================
+       2. POLICES TYPOGRAPHIQUES EXTERNES (Google Fonts)
+       Importation des polices thématiques : Cabin Sketch, Caveat, 
+       Fredericka the Great, Patrick Hand et Permanent Marker.
+       ================================================================== -->
     <link
       href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@700&family=Caveat:wght@600;700&family=Fredericka+the+Great&family=Patrick+Hand&family=Permanent+Marker&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Configuration de la vue responsive pour s'adapter aux mobiles et tablettes -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Titre de l'onglet du navigateur -->
     <title>application_de_gestion_des_commandes_et_du_stock</title>
   </head>
   <body>
+    <!-- Point de montage principal de l'application React -->
     <div id="root"></div>
+
+    <!-- Script d'entrée principal de l'application (React/Vite) -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,111 +1,314 @@
+/* ============================================================================
+   NOM DU COMPOSANT : DishSelector
+   FICHIER : DishSelector.tsx
+   
+   ----------------------------------------------------------------------------
+   LISTE DES FONCTIONNALITÉS :
+   ----------------------------------------------------------------------------
+1. Récupération des données dynamiques (catégories, plats/cours depuis l'API).
+2. Isolation des paniers, des commandes et des tables par équipe active (`activeTeamId`).
+3. Gestion des lignes de panier unitaires (`cartItemId`) permettant d'ajouter 
+      plusieurs fois le même plat avec des préférences ou cuissons différentes.
+4. Suivi et mise à jour dynamique des stocks d'ingrédients et de la disponibilité 
+      des plats lors de l'ajout ou de la suppression d'articles.
+5. Suivi en temps réel (Polling toutes les 3s) du statut de la commande en cuisine.
+6. Réinitialisation globale de l'application : libération de toutes les tables, 
+      suppression des paniers, nettoyage du localStorage et rechargement de la page.
+7. Transmission exclusive des membres de l'équipe active (`activeUsers`) à la modale.
+============================================================================ */
+
 import { useEffect, useState } from "react";
 import DishCard, { type CookingType } from "./DishCard";
+import { Header } from "./Header";
+import { CategorySidebar } from "./CategorySidebar";
+import { CartModal } from "./CartModal";
+import type { User } from "../user/UserContainer";
 import "../../pages/OrderPage.css";
-import logo from "/public/images/id_0_logo.jpg";
+
+export interface Category {
+  id: string;
+  name: string;
+  color?: string;
+}
+
+export interface Course {
+  id: string;
+  name: string;
+  image: string;
+  description: string;
+  price: number;
+  category_id: number;
+  availability: boolean;
+  stock?: number;
+}
+
+export interface Ingredient {
+  id: string;
+  name: string;
+  quantity: number;
+  unit: string;
+  alert_threshold?: number;
+  dish_mapping?: string;
+}
+
+export interface RecipeComposition {
+  id: string;
+  course_id: number;
+  ingredient_id: number;
+}
+
+export interface CartItem {
+  cartItemId: string;
+  id: string;
+  name: string;
+  image: string;
+  description: string;
+  price: number;
+  category_id: number;
+  availability: boolean;
+  stock?: number;
+  quantity: number;
+  selectedCuisson: CookingType;
+  assignedUserId?: string;
+  itemStatus?: "en_preparation" | "servi";
+}
 
 export function DishSelector() {
-  // --- ÉTATS DU COMPOSANT ---
-  const [categories, setCategories] = useState<any[]>([]);
-  const [courses, setCourses] = useState<any[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [activeUsers, setLocalActiveUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(
     null,
   );
-  // Stocke les choix de cuisson par ID de plat (ex: { 1: "À point" })
+
+  // 1. Récupération de l'identifiant de l'équipe active
+  const activeTeamId = (() => {
+    return localStorage.getItem("activeTeamId") || "default_team";
+  })();
+
+  // 2. CORRECTION : Isolation stricte de la table active par équipe active (`activeTeamId`)
+  const [activeTableId, setActiveTableId] = useState<string | null>(() => {
+    const savedTable = localStorage.getItem(
+      `restaurantActiveTable_team_${activeTeamId}`,
+    );
+    if (savedTable) {
+      try {
+        return JSON.parse(savedTable).id;
+      } catch (e) {
+        return savedTable; // Support si stocké en simple string
+      }
+    }
+    // Fallback sur l'ancien comportement global si aucune table spécifique par équipe n'existe
+    const globalTable = localStorage.getItem("activeTable");
+    if (globalTable) {
+      try {
+        return JSON.parse(globalTable).id;
+      } catch (e) {
+        return globalTable;
+      }
+    }
+    return null;
+  });
+
   const [cuissonsSelectionnees, setCuissonsSelectionnees] = useState<{
-    [key: number]: CookingType;
+    [key: string]: CookingType;
   }>({});
 
-  // États pour le panier, l'affichage de la modale et le survol du bouton panier
-  const [cartItems, setCartItems] = useState<any[]>([]);
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    const savedCart = localStorage.getItem(
+      `restaurantCart_team_${activeTeamId}`,
+    );
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
+
+  const [activeOrderId, setActiveOrderId] = useState<string | null>(() => {
+    return (
+      localStorage.getItem(`restaurantActiveOrderId_team_${activeTeamId}`) ||
+      null
+    );
+  });
+
+  const [orderStatus, setOrderStatus] = useState<string>("aucune");
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [selectedForPayment, setSelectedForPayment] = useState<string[]>([]);
 
-  // État pour stocker les IDs des éléments sélectionnés pour le paiement partagé
-  const [selectedForPayment, setSelectedForPayment] = useState<number[]>([]);
-
-  // --- CHARGEMENT INITIAL (API JSON Server) ---
+  // Synchronisation automatique de la table active dans le localStorage par équipe
   useEffect(() => {
-    // Récupération simultanée des catégories et des plats du menu
-    Promise.all([
-      fetch("http://localhost:3001/category").then((res) => res.json()),
-      fetch("http://localhost:3001/course").then((res) => res.json()),
-    ])
-      .then(([catData, courseData]) => {
+    if (activeTableId) {
+      localStorage.setItem(
+        `restaurantActiveTable_team_${activeTeamId}`,
+        JSON.stringify({ id: activeTableId }),
+      );
+    } else {
+      localStorage.removeItem(`restaurantActiveTable_team_${activeTeamId}`);
+    }
+  }, [activeTableId, activeTeamId]);
+
+  // Sauvegarde automatique du panier
+  useEffect(() => {
+    if (cartItems.length > 0) {
+      localStorage.setItem(
+        `restaurantCart_team_${activeTeamId}`,
+        JSON.stringify(cartItems),
+      );
+    } else {
+      localStorage.removeItem(`restaurantCart_team_${activeTeamId}`);
+    }
+  }, [cartItems, activeTeamId]);
+
+  // Sauvegarde automatique de l'ID de commande active
+  useEffect(() => {
+    if (activeOrderId) {
+      localStorage.setItem(
+        `restaurantActiveOrderId_team_${activeTeamId}`,
+        activeOrderId,
+      );
+    } else {
+      localStorage.removeItem(`restaurantActiveOrderId_team_${activeTeamId}`);
+    }
+  }, [activeOrderId, activeTeamId]);
+
+  // Rechargement dynamique des données propres à l'équipe lorsque `activeTeamId` change
+  useEffect(() => {
+    const savedCart = localStorage.getItem(
+      `restaurantCart_team_${activeTeamId}`,
+    );
+    setCartItems(savedCart ? JSON.parse(savedCart) : []);
+
+    const savedOrder = localStorage.getItem(
+      `restaurantActiveOrderId_team_${activeTeamId}`,
+    );
+    setActiveOrderId(savedOrder || null);
+
+    const savedTable = localStorage.getItem(
+      `restaurantActiveTable_team_${activeTeamId}`,
+    );
+    if (savedTable) {
+      try {
+        setActiveTableId(JSON.parse(savedTable).id);
+      } catch (e) {
+        setActiveTableId(savedTable);
+      }
+    } else {
+      setActiveTableId(null);
+    }
+  }, [activeTeamId]);
+
+  // Chargement initial des catégories, plats et utilisateurs
+  useEffect(() => {
+    const savedUsers = localStorage.getItem("activeUsers");
+    if (savedUsers) {
+      try {
+        setLocalActiveUsers(JSON.parse(savedUsers));
+      } catch (e) {
+        console.error("Erreur parsing activeUsers", e);
+      }
+    }
+
+    const fetchData = async () => {
+      try {
+        const [catRes, courseRes] = await Promise.all([
+          fetch("http://localhost:3001/category"),
+          fetch("http://localhost:3001/course"),
+        ]);
+
+        const catData = await catRes.json();
+        const courseData = await courseRes.json();
+
         setCategories(catData);
         setCourses(courseData);
+
         if (catData.length > 0) {
-          setSelectedCategoryId(catData[0].id); // Sélectionne la première catégorie par défaut
+          setSelectedCategoryId(catData[0].id);
         }
+
         setLoading(false);
-      })
-      .catch((err) => {
+      } catch (err) {
         console.error("Erreur lors du chargement des données", err);
         setLoading(false);
-      });
+      }
+    };
+
+    fetchData();
   }, []);
 
-  // Met à jour le choix de cuisson pour un plat spécifique
-  const handleSelectCuisson = (id: number, cuisson: CookingType) => {
+  // Polling du statut de la commande
+  useEffect(() => {
+    if (!activeOrderId) {
+      setOrderStatus("aucune");
+      return;
+    }
+
+    const checkOrderStatus = async () => {
+      try {
+        const res = await fetch(`http://localhost:3001/order/${activeOrderId}`);
+        if (res.ok) {
+          const orderData = await res.json();
+          setOrderStatus(orderData.status);
+        } else {
+          setActiveOrderId(null);
+          setOrderStatus("aucune");
+        }
+      } catch (err) {
+        console.error("Erreur de vérification du statut commande", err);
+      }
+    };
+
+    checkOrderStatus();
+    const interval = setInterval(checkOrderStatus, 3000);
+    return () => clearInterval(interval);
+  }, [activeOrderId]);
+
+  const handleSelectCuisson = (id: string, cuisson: CookingType) => {
     setCuissonsSelectionnees((prev) => ({
       ...prev,
       [id]: cuisson,
     }));
   };
 
-  // --- LOGIQUE CLÉ : SYNCHRONISATION DES STOCKS & DISPONIBILITÉ ---
   const updateIngredientsStock = async (
-    courseId: number | string,
+    courseId: string | number,
     quantityChange: number,
   ) => {
     try {
-      // 1. Récupérer les liaisons d'ingrédients pour ce plat via la table pivot "recipe_composition"
       const recipeRes = await fetch(
         `http://localhost:3001/recipe_composition?course_id=${courseId}`,
       );
-      const compositionItems = await recipeRes.json();
-
+      const compositionItems: RecipeComposition[] = await recipeRes.json();
       let hasZeroStockIngredient = false;
 
-      // 2. Parcourir chaque ingrédient lié pour mettre à jour sa quantité en base
       for (const relation of compositionItems) {
         const ingredientId = relation.ingredient_id;
-
-        // Récupérer l'ingrédient actuel
         const ingRes = await fetch(
           `http://localhost:3001/ingredient/${ingredientId}`,
         );
-        const ingredient = await ingRes.json();
+        const ingredient: Ingredient = await ingRes.json();
 
         if (ingredient) {
           const currentQty = Number(ingredient.quantity);
-          // Calcule la nouvelle quantité (ex: -1 à l'ajout, +1 au retrait du panier)
           const newQty = Math.max(0, currentQty + quantityChange);
 
-          // Envoie la mise à jour (PATCH) de la quantité de l'ingrédient sur le serveur
           await fetch(`http://localhost:3001/ingredient/${ingredientId}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ quantity: newQty }),
           });
 
-          // Si un ingrédient tombe à 0, le plat ne pourra plus être commandé
           if (newQty === 0) {
             hasZeroStockIngredient = true;
           }
         }
       }
 
-      // 3. Mettre à jour la disponibilité du plat (availability: true/false) sur le serveur
       const newAvailability = !hasZeroStockIngredient;
-
       await fetch(`http://localhost:3001/course/${courseId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ availability: newAvailability }),
       });
 
-      // 4. Mettre à jour l'état local des plats pour refléter instantanément le changement visuel
       setCourses((prevCourses) =>
         prevCourses.map((c) =>
           String(c.id) === String(courseId)
@@ -114,378 +317,404 @@ export function DishSelector() {
         ),
       );
     } catch (err) {
-      console.error(
-        "Erreur lors de la mise à jour des stocks d'ingrédients sur le serveur",
-        err,
-      );
+      console.error("Erreur mise à jour stocks", err);
     }
   };
 
-  // --- GESTION DU PANIER : AJOUT ---
-  const handleAddToCart = (id: number, cuisson?: CookingType) => {
+  const handleAddToCart = (id: string, cuisson?: CookingType) => {
     const dishToAdd = courses.find((d) => d.id === id);
+
     if (dishToAdd) {
-      // Sécurité : Bloque l'ajout si le plat est marqué comme indisponible
       if (dishToAdd.availability === false) {
         alert("Ce plat n'est plus disponible par manque d'ingrédients !");
         return;
       }
 
-      // Décrémente les stocks des ingrédients associés sur le serveur (-1)
       updateIngredientsStock(id, -1);
 
-      // Met à jour le panier local (regroupe si même plat et même cuisson)
-      setCartItems((prev) => {
-        const existingIndex = prev.findIndex(
-          (item) =>
-            item.id === id && item.selectedCuisson === (cuisson || "aucune"),
-        );
-        if (existingIndex > -1) {
-          const updated = [...prev];
-          updated[existingIndex].quantity += 1;
-          return updated;
-        } else {
-          return [
-            ...prev,
-            { ...dishToAdd, quantity: 1, selectedCuisson: cuisson || "aucune" },
-          ];
-        }
-      });
+      const defaultUserId =
+        activeUsers.length > 0 ? activeUsers[0].id : undefined;
+      const effectiveCuisson =
+        dishToAdd.category_id === 2 ? cuisson || "aucune" : "aucune";
 
-      // Coche automatiquement le nouvel article par défaut pour le paiement
-      setSelectedForPayment((prev) =>
-        prev.includes(id) ? prev : [...prev, id],
-      );
+      const uniqueCartItemId = `${id}-${effectiveCuisson}-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+
+      const newItem: CartItem = {
+        cartItemId: uniqueCartItemId,
+        id: id,
+        name: dishToAdd.name,
+        image: dishToAdd.image,
+        description: dishToAdd.description,
+        price: dishToAdd.price,
+        category_id: dishToAdd.category_id,
+        availability: dishToAdd.availability,
+        stock: dishToAdd.stock,
+        quantity: 1,
+        selectedCuisson: effectiveCuisson,
+        assignedUserId: defaultUserId,
+        itemStatus: "en_preparation",
+      };
+
+      setCartItems((prev) => [...prev, newItem]);
+      setSelectedForPayment((prev) => [...prev, uniqueCartItemId]);
     }
   };
 
-  // --- GESTION DU PANIER : DÉCRÉMENTATION D'UN ARTICLE ---
-  const handleDecrementCart = (id: number, cuisson: string) => {
-    const itemInCart = cartItems.find(
-      (item) => item.id === id && item.selectedCuisson === cuisson,
-    );
-    if (!itemInCart) return;
-
-    // Restitue 1 quantité aux ingrédients sur le serveur (+1)
-    updateIngredientsStock(id, 1);
-
-    if (itemInCart.quantity > 1) {
-      setCartItems((prev) =>
-        prev.map((item) =>
-          item.id === id && item.selectedCuisson === cuisson
-            ? { ...item, quantity: item.quantity - 1 }
-            : item,
-        ),
-      );
-    } else {
-      // Si la quantité atteint 0, on supprime l'article du panier
-      handleRemoveFromCart(id, cuisson);
-    }
-  };
-
-  // --- GESTION DU PANIER : SUPPRESSION TOTALE D'UN ARTICLE ---
-  const handleRemoveFromCart = (id: number, cuisson: string) => {
-    const itemInCart = cartItems.find(
-      (item) => item.id === id && item.selectedCuisson === cuisson,
-    );
+  const handleDecrementCart = (cartItemId: string) => {
+    const itemInCart = cartItems.find((item) => item.cartItemId === cartItemId);
     if (itemInCart) {
-      // Restitue l'intégralité de la quantité d'ingrédients correspondante au serveur
-      updateIngredientsStock(id, itemInCart.quantity);
+      updateIngredientsStock(itemInCart.id, 1);
+      if (itemInCart.quantity > 1) {
+        setCartItems((prev) =>
+          prev.map((item) =>
+            item.cartItemId === cartItemId
+              ? { ...item, quantity: item.quantity - 1 }
+              : item,
+          ),
+        );
+      } else {
+        handleRemoveFromCart(cartItemId);
+      }
+    }
+  };
+
+  const handleRemoveFromCart = (cartItemId: string) => {
+    const itemInCart = cartItems.find((item) => item.cartItemId === cartItemId);
+    if (itemInCart) {
+      updateIngredientsStock(itemInCart.id, itemInCart.quantity);
     }
 
     setCartItems((prev) =>
-      prev.filter(
-        (item) => !(item.id === id && item.selectedCuisson === cuisson),
+      prev.filter((item) => item.cartItemId !== cartItemId),
+    );
+    setSelectedForPayment((prev) => prev.filter((id) => id !== cartItemId));
+  };
+
+  const handleAssignUserToItem = (cartItemId: string, userId: string) => {
+    setCartItems((prev) =>
+      prev.map((item) =>
+        item.cartItemId === cartItemId
+          ? { ...item, assignedUserId: userId }
+          : item,
       ),
     );
   };
 
-  // --- PAIEMENT PARTAGÉ : GESTION DES CHECKBOXES ---
-  const handleToggleSelectForPayment = (id: number) => {
+  const handleToggleSelectForPayment = (cartItemId: string) => {
     setSelectedForPayment((prev) =>
-      prev.includes(id)
-        ? prev.filter((itemId) => itemId !== id)
-        : [...prev, id],
+      prev.includes(cartItemId)
+        ? prev.filter((id) => id !== cartItemId)
+        : [...prev, cartItemId],
     );
   };
 
   const handleSelectAllForPayment = () => {
-    if (selectedForPayment.length === cartItems.length) {
-      setSelectedForPayment([]); // Tout décocher
+    const allIds = cartItems.map((item) => item.cartItemId);
+    if (selectedForPayment.length === allIds.length) {
+      setSelectedForPayment([]);
     } else {
-      setSelectedForPayment(cartItems.map((item) => item.id)); // Tout cocher
+      setSelectedForPayment(allIds);
     }
   };
 
-  // --- VALIDATION DU PAIEMENT ---
-  const handleValidateCheckout = () => {
-    const itemsToPay = cartItems.filter((item) =>
-      selectedForPayment.includes(item.id),
-    );
-
-    if (itemsToPay.length === 0) {
-      alert("Veuillez sélectionner au moins un plat à payer.");
+  const handleFullResetOrder = async () => {
+    if (
+      !window.confirm(
+        "Voulez-vous vraiment réinitialiser ? Cela va libérer toutes les tables occupées, désactiver les équipes et vider le panier.",
+      )
+    ) {
       return;
     }
 
-    // Les stocks ayant déjà baissé à l'ajout, on nettoie simplement le panier des articles réglés
-    setCartItems((prev) =>
-      prev.filter((item) => !selectedForPayment.includes(item.id)),
-    );
-    setSelectedForPayment([]);
-    setIsCheckoutOpen(false);
-    alert("Paiement validé avec succès pour les articles sélectionnés ! 🎉");
+    try {
+      cartItems.forEach((item) => {
+        updateIngredientsStock(item.id, item.quantity);
+      });
+
+      if (activeOrderId) {
+        await fetch(`http://localhost:3001/order/${activeOrderId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: "annulee",
+            items: cartItems,
+            cancelled_at: new Date().toLocaleString(),
+          }),
+        });
+      }
+
+      try {
+        const tablesRes = await fetch("http://localhost:3001/table");
+        if (tablesRes.ok) {
+          const tables = await tablesRes.json();
+          for (const table of tables) {
+            await fetch(`http://localhost:3001/table/${table.id}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status: "libre", assignedUsers: [] }),
+            });
+          }
+        }
+      } catch (err) {
+        console.error("Erreur lors de la libération globale des tables", err);
+      }
+
+      localStorage.removeItem("activeUsers");
+      localStorage.removeItem("activeTeamId");
+      localStorage.removeItem("activeTable");
+      localStorage.removeItem(`restaurantActiveTable_team_${activeTeamId}`);
+      localStorage.removeItem(`restaurantCart_team_${activeTeamId}`);
+      localStorage.removeItem(`restaurantActiveOrderId_team_${activeTeamId}`);
+
+      setCartItems([]);
+      setActiveOrderId(null);
+      setOrderStatus("aucune");
+      setSelectedForPayment([]);
+      setIsCheckoutOpen(false);
+      setLocalActiveUsers([]);
+
+      alert("Réinitialisation effectuée avec succès !");
+      window.location.reload();
+    } catch (err) {
+      console.error("Erreur lors de la réinitialisation globale", err);
+    }
   };
 
-  // --- GESTION DES ÉTATS DE CHARGEMENT & ERREURS ---
+  const handleValidateCheckout = async () => {
+    if (cartItems.length === 0) {
+      alert("Votre panier est vide.");
+      return;
+    }
+
+    try {
+      const ordersRes = await fetch("http://localhost:3001/order");
+      const existingOrders = await ordersRes.json();
+
+      let nextSequentialId = "001";
+      if (existingOrders && existingOrders.length > 0) {
+        const numericIds = existingOrders.map((o: any) => {
+          const parsed = parseInt(o.id, 10);
+          return isNaN(parsed) ? 0 : parsed;
+        });
+        const maxId = Math.max(...numericIds, 0);
+        nextSequentialId = String(maxId + 1).padStart(3, "0");
+      }
+
+      const orderPayload = {
+        id: nextSequentialId,
+        table_id: activeTableId ? Number(activeTableId) : null, // 🚀 Utilise la table propre à cette équipe
+        items: cartItems,
+        total_amount: cartItems.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0,
+        ),
+        user_ids: activeUsers.map((u) => u.id),
+        status: "en_cours",
+        created_at: new Date().toLocaleString(),
+      };
+
+      const response = await fetch("http://localhost:3001/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderPayload),
+      });
+
+      if (response.ok) {
+        const newOrder = await response.json();
+        setActiveOrderId(newOrder.id);
+        setIsCheckoutOpen(false);
+
+        if (activeTableId) {
+          await fetch(`http://localhost:3001/table/${activeTableId}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              status: "occupee",
+              assignedUsers: activeUsers,
+            }),
+          });
+        }
+      }
+    } catch (err) {
+      console.error("Erreur lors de la validation en cuisine", err);
+    }
+  };
+
+  const handleClientPayment = async () => {
+    if (!activeOrderId || selectedForPayment.length === 0) {
+      alert("Veuillez sélectionner au moins un article à payer.");
+      return;
+    }
+
+    try {
+      const remainingCartItems = cartItems.filter(
+        (item) => !selectedForPayment.includes(item.cartItemId),
+      );
+      const isOrderFullyPaid = remainingCartItems.length === 0;
+
+      if (isOrderFullyPaid) {
+        await fetch(`http://localhost:3001/order/${activeOrderId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: "payée",
+            paid_at: new Date().toLocaleString(),
+          }),
+        });
+
+        // 🚀 CORRECTION : Libération ciblée de la table de CETTE équipe spécifique
+        if (activeTableId) {
+          // Récupère l'ID technique de la table par son numéro
+          const tablesRes = await fetch("http://localhost:3001/table");
+          if (tablesRes.ok) {
+            const tables = await tablesRes.json();
+            const currentTableRecord = tables.find(
+              (t: any) => Number(t.number) === Number(activeTableId),
+            );
+            if (currentTableRecord) {
+              await fetch(
+                `http://localhost:3001/table/${currentTableRecord.id}`,
+                {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ status: "libre", assignedUsers: [] }),
+                },
+              );
+            }
+          }
+        }
+
+        setCartItems([]);
+        localStorage.removeItem(`restaurantCart_team_${activeTeamId}`);
+        localStorage.removeItem(`restaurantActiveOrderId_team_${activeTeamId}`);
+        localStorage.removeItem(`restaurantActiveTable_team_${activeTeamId}`);
+        setActiveOrderId(null);
+        setActiveTableId(null);
+        setOrderStatus("none");
+        setIsCheckoutOpen(false);
+        window.location.reload();
+      } else {
+        await fetch(`http://localhost:3001/order/${activeOrderId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: "paiement_partiel" }),
+        });
+
+        setOrderStatus("paiement_partiel");
+        setCartItems(remainingCartItems);
+        setSelectedForPayment([]);
+      }
+    } catch (err) {
+      console.error("Erreur lors du paiement", err);
+    }
+  };
+
   if (loading) {
     return (
       <div className="dish-selector">
-        <p style={{ textAlign: "center" }}>Chargement du menu en cours...</p>
+        <p>Chargement...</p>
       </div>
     );
   }
 
-  if (categories.length === 0) {
-    return (
-      <p style={{ textAlign: "center", color: "red" }}>
-        Aucune catégorie trouvée. Le serveur est-il bien lancé sur le port 3001
-        ?
-      </p>
-    );
-  }
-
-  // Filtrage des plats selon la catégorie sélectionnée dans la sidebar
   const filteredCourses = selectedCategoryId
     ? courses.filter(
         (dish) => Number(dish.category_id) === Number(selectedCategoryId),
       )
     : courses;
 
-  // Calculs globaux pour l'interface
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-
   const totalSelectedPrice = cartItems
-    .filter((item) => selectedForPayment.includes(item.id))
+    .filter((item) => selectedForPayment.includes(item.cartItemId))
     .reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  // --- RENDU VISUEL (JSX) ---
   return (
     <div className="dish-selector-wrapper">
-      {/* HEADER AVEC LOGO ET BOUTON PANIER */}
-      <header className="menu-header">
-        <div className="header-logo">
-          <img
-            src={logo}
-            alt="Wubba Lubba Dub Diner Logo"
-            className="logo-img"
-          />
-          <h1>Wubba Lubba Dub Diner</h1>
-        </div>
-
-        <div
-          className="cart-container"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          <button className="cart-icon-btn">
-            🛒 <span className="cart-badge">{totalItems}</span>
-          </button>
-
-          {/* Aperçu du panier au survol (Dropdown) */}
-          {isHovered && (
-            <aside className="cart-preview-aside">
-              <h3>Mon Panier</h3>
-              {cartItems.length === 0 ? (
-                <p className="empty-cart">Votre panier est vide</p>
-              ) : (
-                <ul className="cart-preview-list">
-                  {cartItems.map((item, index) => (
-                    <li key={index} className="cart-preview-item">
-                      <span>
-                        {item.name} (x{item.quantity})
-                      </span>
-                      <span className="item-price">
-                        {(item.price * item.quantity).toFixed(2)} €
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <button
-                className="checkout-trigger-btn"
-                onClick={() => {
-                  setSelectedForPayment(cartItems.map((i) => i.id));
-                  setIsCheckoutOpen(true);
-                }}
-              >
-                Voir le récapitulatif / Payer
-              </button>
-            </aside>
+      <div className="active-team-banner">
+        <span>
+          👤 Équipe active :{" "}
+          <strong className="active-team-name">
+            {activeUsers.length > 0
+              ? activeUsers
+                  .map((u) => `${u.first_name} ${u.last_name}`)
+                  .join(", ")
+              : "Aucune équipe active"}
+          </strong>
+          {activeTableId && (
+            <span style={{ marginLeft: "15px" }}>
+              📍 Table : <strong>#{activeTableId}</strong>
+            </span>
           )}
-        </div>
-      </header>
+        </span>
+        {cartItems.length > 0 && (
+          <button onClick={handleFullResetOrder}>
+            🗑️ Réinitialiser / Annuler
+          </button>
+        )}
+      </div>
+
+      <Header
+        totalItems={totalItems}
+        cartItems={cartItems}
+        isHovered={isHovered}
+        setIsHovered={setIsHovered}
+        onOpenCheckout={() => {
+          setSelectedForPayment(cartItems.map((i) => i.cartItemId));
+          setIsCheckoutOpen(true);
+        }}
+      />
 
       <div className="order-layout">
-        {/* SIDEBAR GAUCHE : Liste des catégories */}
-        <aside className="category-sidebar">
-          <h3>Catégories</h3>
-          <ul>
-            {categories.map((cat) => (
-              <li
-                key={cat.id}
-                onClick={() => setSelectedCategoryId(cat.id)}
-                className={
-                  selectedCategoryId === cat.id ? "active-category" : ""
-                }
-                style={{ borderLeftColor: cat.color }}
-              >
-                {cat.name}
-              </li>
-            ))}
-          </ul>
-        </aside>
+        <CategorySidebar
+          categories={categories}
+          selectedCategoryId={selectedCategoryId}
+          onSelectCategory={(id) => setSelectedCategoryId(String(id))}
+        />
 
-        {/* SECTION DROITE : Grille des plats du menu */}
         <main className="dishes-container">
-          {filteredCourses.length === 0 ? (
-            <p>Aucun plat disponible dans cette catégorie.</p>
-          ) : (
-            filteredCourses.map((dish) => (
-              <DishCard
-                key={dish.id}
-                id={dish.id}
-                name={dish.name}
-                description={dish.description}
-                image={dish.image}
-                price={dish.price}
-                available={dish.availability} // Transmet l'état d'indisponibilité si stock à 0
-                cuissonActuelle={
-                  cuissonsSelectionnees[dish.id] === undefined
-                    ? "aucune"
-                    : cuissonsSelectionnees[dish.id]
-                }
-                onSelectCuisson={(cuisson) =>
-                  handleSelectCuisson(dish.id, cuisson)
-                }
-                onAddToCart={(id, cuisson) => handleAddToCart(id, cuisson)}
-              />
-            ))
-          )}
+          {filteredCourses.map((dish) => (
+            <DishCard
+              key={dish.id}
+              id={dish.id}
+              name={dish.name}
+              description={dish.description}
+              image={dish.image}
+              price={dish.price}
+              available={dish.availability}
+              categoryId={dish.category_id}
+              cuissonActuelle={cuissonsSelectionnees[dish.id] || "aucune"}
+              onSelectCuisson={(cuisson) =>
+                handleSelectCuisson(dish.id, cuisson)
+              }
+              onAddToCart={(id, cuisson) => handleAddToCart(id, cuisson)}
+            />
+          ))}
         </main>
       </div>
 
-      {/* MODALE DE PAIEMENT PARTAGÉ & GESTION DU PANIER */}
-      {isCheckoutOpen && (
-        <div className="checkout-modal-overlay">
-          <div className="checkout-modal">
-            <h2>Partage de l'addition & Paiement</h2>
-
-            {cartItems.length === 0 ? (
-              <p className="empty-cart">Aucun plat dans le panier.</p>
-            ) : (
-              <>
-                <p className="modal-subtitle">
-                  Sélectionnez les plats que ce convive souhaite régler :
-                </p>
-
-                <div style={{ marginBottom: "10px" }}>
-                  <button
-                    onClick={handleSelectAllForPayment}
-                    className="select-all-btn"
-                  >
-                    {selectedForPayment.length === cartItems.length
-                      ? "Tout décocher"
-                      : "Tout sélectionner (Payer la totalité)"}
-                  </button>
-                </div>
-
-                <ul className="checkout-list">
-                  {cartItems.map((item, index) => (
-                    <li
-                      key={index}
-                      className="checkout-item flex-row"
-                      style={{ gap: "10px", alignItems: "center" }}
-                    >
-                      {/* Checkbox pour le paiement partagé */}
-                      <input
-                        type="checkbox"
-                        checked={selectedForPayment.includes(item.id)}
-                        onChange={() => handleToggleSelectForPayment(item.id)}
-                        style={{ transform: "scale(1.2)", cursor: "pointer" }}
-                      />
-                      <span style={{ flex: 1 }}>
-                        {item.name} (x{item.quantity}) -{" "}
-                        {item.selectedCuisson !== "aucune"
-                          ? `[${item.selectedCuisson}]`
-                          : ""}
-                      </span>
-                      {/* Actions unitaires sur les lignes du panier */}
-                      <div className="cart-actions">
-                        <button onClick={() => handleAddToCart(item.id)}>
-                          +
-                        </button>
-                        <button
-                          onClick={() =>
-                            handleDecrementCart(item.id, item.selectedCuisson)
-                          }
-                        >
-                          -
-                        </button>
-                        <button
-                          onClick={() =>
-                            handleRemoveFromCart(item.id, item.selectedCuisson)
-                          }
-                        >
-                          🗑️
-                        </button>
-                      </div>
-                      <span className="item-price">
-                        {(item.price * item.quantity).toFixed(2)} €
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div
-                  className="checkout-total"
-                  style={{
-                    marginTop: "20px",
-                    fontSize: "1.2rem",
-                    fontWeight: "bold",
-                  }}
-                >
-                  Total à payer pour cette sélection :{" "}
-                  <span style={{ color: "#39ff14" }}>
-                    {totalSelectedPrice.toFixed(2)} €
-                  </span>
-                </div>
-              </>
-            )}
-
-            {/* BOUTONS DE LA MODALE */}
-            <div
-              className="modal-buttons"
-              style={{ display: "flex", gap: "12px", marginTop: "24px" }}
-            >
-              {cartItems.length > 0 && (
-                <button
-                  className="modal-action-btn validate-btn"
-                  onClick={handleValidateCheckout}
-                >
-                  Valider le paiement
-                </button>
-              )}
-              <button
-                className="modal-action-btn close-btn"
-                onClick={() => setIsCheckoutOpen(false)}
-              >
-                Fermer / Retour
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <CartModal
+        isOpen={isCheckoutOpen}
+        cartItems={cartItems}
+        selectedForPayment={selectedForPayment}
+        totalSelectedPrice={totalSelectedPrice}
+        activeUsers={activeUsers}
+        onClose={() => setIsCheckoutOpen(false)}
+        onAddToCart={(id, cuisson) =>
+          handleAddToCart(id, cuisson as CookingType)
+        }
+        onDecrementCart={(cartItemId) => handleDecrementCart(cartItemId)}
+        onRemoveFromCart={(cartItemId) => handleRemoveFromCart(cartItemId)}
+        onToggleSelect={(cartItemId) =>
+          handleToggleSelectForPayment(cartItemId)
+        }
+        onSelectAll={handleSelectAllForPayment}
+        onValidateCheckout={handleValidateCheckout}
+        onClientPayment={handleClientPayment}
+        orderStatus={orderStatus}
+        onAssignUser={(cartItemId, _cuisson, userId) =>
+          handleAssignUserToItem(cartItemId, userId)
+        }
+      />
     </div>
   );
 }

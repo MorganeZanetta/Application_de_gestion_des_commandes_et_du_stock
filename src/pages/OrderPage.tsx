@@ -2,7 +2,7 @@
 import "./OrderPage.css";
 
 // Importation du composant DishSelector qui gère à la fois le header (logo, titre, sous-titre, panier) et le menu
-import DishSelector from "../components/order/DishSelector";
+import { DishSelector } from "../components/order/DishSelector";
 
 export function OrderPage() {
   return (

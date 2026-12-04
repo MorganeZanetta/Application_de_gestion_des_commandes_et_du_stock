@@ -1,0 +1,201 @@
+/* ============================================================================
+   ArchivePage.css - Styles pour l'écran des archives et le suivi des tickets
+   - Gère la disposition en grille responsive des cartes de commande.
+   - Propose un code couleur précis pour chaque statut (en_cours, payée, annulee...).
+   ============================================================================ */
+
+.archive-container {
+  padding: 25px;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: inherit;
+  color: #fef3c7;
+}
+
+.archive-container h1 {
+  margin-bottom: 20px;
+  color: #fbbf24;
+  font-size: 1.8rem;
+  font-family: "Permanent Marker", cursive, sans-serif;
+  text-align: center;
+}
+
+/* ==========================================
+   BARRE DE FILTRES
+   ========================================== */
+.archive-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+  justify-content: center;
+}
+
+.archive-filter-btn {
+  background-color: #1a1a1a;
+  color: #fef3c7;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  font-family: "Patrick Hand", cursive, sans-serif;
+}
+
+.archive-filter-btn:hover {
+  background-color: #2a2a2a;
+  border-color: #fbbf24;
+}
+
+.archive-filter-btn.active {
+  background-color: #fbbf24;
+  color: #121212;
+  font-weight: bold;
+  border-color: #fbbf24;
+}
+
+/* ==========================================
+    GRILLE & CARTES DE TICKETS
+   ========================================== */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.archive-card {
+  background-color: #1a1a1a;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.archive-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.archive-card-header h3 {
+  margin: 0;
+  color: #facc15;
+  font-size: 1.2rem;
+  font-family: "Permanent Marker", cursive, sans-serif;
+}
+
+.table-badge {
+  background-color: #2a1810;
+  color: #fbbf24;
+  border: 1px solid #fbbf24;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* ==========================================
+   HORODATAGES & BADGES DE STATUT
+   ========================================== */
+.archive-timestamp {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  font-family: "Patrick Hand", cursive, sans-serif;
+}
+
+.order-status-badge {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Couleurs spécifiques selon les statuts de la commande */
+.status-en_cours {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+  border: 1px solid #f59e0b;
+}
+
+.status-prete {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+  border: 1px solid #3b82f6;
+}
+
+.status-servie {
+  background-color: rgba(57, 255, 20, 0.2);
+  color: #39ff14;
+  border: 1px solid #39ff14;
+}
+
+.status-paiement_partiel {
+  background-color: rgba(168, 85, 247, 0.2);
+  color: #a855f7;
+  border: 1px solid #a855f7;
+}
+
+.status-payée {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  border: 1px solid #22c55e;
+}
+
+.status-annulee {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid #ef4444;
+}
+
+/* ==========================================
+   LISTE DES ARTICLES DE LA COMMANDE
+   ========================================== */
+.archive-items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.archive-item-row {
+  background-color: #121212;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.archive-item-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-cuisson {
+  font-size: 0.8rem;
+  color: #fbbf24;
+  font-style: italic;
+}
+
+.empty-message,
+.loading-message {
+  text-align: center;
+  font-style: italic;
+  opacity: 0.7;
+  margin-top: 40px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+}

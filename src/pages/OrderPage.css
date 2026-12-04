@@ -2,10 +2,10 @@
 1. STYLES GLOBAUX
    ========================================== */
 :root {
-  --bg-main: #1c1411; /* Fond marron très sombre et enveloppant */
+  --bg-main: #1c1411;
   --text-color: #fef3c7;
-  --card-bg: #1b2620; /* Vert vintage pour les cartes */
-  --primary-color: #facc15; /* Jaune éclatant */
+  --card-bg: #1b2620;
+  --primary-color: #facc15;
   --success-color: #10b981;
   --danger-color: #ef4444;
 }
@@ -14,7 +14,6 @@ body {
   margin: 0;
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  /* Fond marron mat et chaleureux, effet bois/lounge chic */
   background-color: #1c1411;
   background-image:
     radial-gradient(
@@ -28,19 +27,16 @@ body {
 
 h1 {
   text-align: center;
-  color: var(--text-color);
   color: #fef3c7 !important;
-  /* Titre élégant avec une lueur rouge/blanc chaud */
   font-family: "Caveat", cursive, sans-serif !important;
-  font-size: 1.5rem !important; /* Les polices manuscrites ont souvent besoin d'être un tout petit peu plus grandes */
+  font-size: 1.5rem !important;
   text-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
   letter-spacing: 0.5px;
 }
 
 /* ==========================================
-   2. MISE EN PAGE / LAYOUT
+2. MISE EN PAGE / LAYOUT & SIDEBAR
    ========================================== */
-
 .header-logo {
   display: flex;
   align-items: center;
@@ -49,11 +45,11 @@ h1 {
 
 .logo-img {
   height: 130px;
-  width: 130px; /* On force une largeur égale à la hauteur pour obtenir un carré parfait */
-  object-fit: cover; /* Recadre l'image pour qu'elle remplisse bien le cercle sans se déformer */
-  border-radius: 50%; /* Transforme l'image en cercle */
-  border: 3px solid #ffcc00; /* Une bordure stylisée (couleur style Wubba Lubba / Sci-Fi) */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Ajoute du relief */
+  width: 130px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ffcc00;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .dish-selector {
@@ -65,23 +61,6 @@ h1 {
   margin: 0 auto;
 }
 
-/* Section de chaque catégorie */
-.category-section {
-  background-color: #2d1e18;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(245, 230, 211, 0.15);
-}
-
-.category-section h2 {
-  margin-top: 0;
-  border-bottom: 2px solid rgba(245, 230, 211, 0.15);
-  padding-bottom: 8px;
-  color: #fef3c7;
-}
-
-/* Conteneur global en deux colonnes (si utilisé) */
 .order-layout {
   display: flex;
   gap: 24px;
@@ -92,11 +71,11 @@ h1 {
 
 .category-sidebar {
   width: 280px;
-  background: #1e120d; /* Marron sombre de type panneau de contrôle */
+  background: #1e120d;
   border-radius: 12px;
   padding: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-  border: 2px solid rgba(251, 191, 36, 0.3); /* Contour doré subtil */
+  border: 2px solid rgba(251, 191, 36, 0.3);
   height: fit-content;
 }
 
@@ -105,7 +84,7 @@ h1 {
   font-size: 1.2rem;
   border-bottom: 2px solid rgba(251, 191, 36, 0.3);
   padding-bottom: 8px;
-  color: #facc15; /* Titre en jaune éclatant */
+  color: #facc15;
   font-family: "Permanent Marker", cursive, sans-serif;
   text-align: center;
 }
@@ -144,19 +123,23 @@ h1 {
 }
 
 /* ==========================================
-   3. CARTES DE PLATS (TOUT CENTRÉ)
+3. CARTES DE PLATS (Uniformisées & Sans doublons)
    ========================================== */
+.dishes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
 .dish-card {
-  background-color: #1b2620; /* Fond vert vintage pour les cartes */
+  background-color: #1b2620;
   border-radius: 25px;
   padding: 20px;
   display: flex;
   flex-direction: column;
-  align-items: center; /* Centre horizontalement tous les enfants */
-  text-align: center; /* Centre les textes */
-  gap: 12px;
-
-  /* Effet contour or et rouge lumineux */
+  align-items: center;
+  text-align: center;
   position: relative;
   border: 3px solid transparent;
   background-image:
@@ -164,26 +147,17 @@ h1 {
     linear-gradient(135deg, #fbbf24, #ef4444, #d97706);
   background-origin: border-box;
   background-clip: padding-box, border-box;
-
-  /* Ombre et lueur néon or/rouge */
   box-shadow:
     0 0 15px rgba(251, 191, 36, 0.2),
     0 0 30px rgba(239, 68, 68, 0.15);
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
-  margin-top: 12px;
-  margin-bottom: 12px;
+  margin: 12px 0;
+  height: 100%;
+  box-sizing: border-box;
 }
 
-/* Effet au survol : la lueur or et rouge devient éclatante */
-.dish-card:hover {
-  transform: translateY(-5px);
-  box-shadow:
-    0 0 25px rgba(251, 191, 36, 0.5),
-    0 0 45px rgba(239, 68, 68, 0.4);
-}
-/* Effet au survol de la carte */
 .dish-card:hover {
   transform: translateY(-5px);
   box-shadow:
@@ -191,90 +165,66 @@ h1 {
     0 0 45px rgba(239, 68, 68, 0.4);
 }
 
-/* Conteneur interne s'il existe (dish-info) */
 .dish-info {
   display: flex;
   flex-direction: column;
-  align-items: center; /* Force le centrage à l'intérieur de dish-info */
+  align-items: center;
   text-align: center;
-  gap: 10px;
   width: 100%;
+  flex: 1;
 }
 
-/* Image du plat centrée */
-.dish-card img,
-.dish-info img {
+.dish-image {
   width: 150px;
   height: 150px;
   object-fit: cover;
   border-radius: 15px;
   border: 2px solid rgba(251, 191, 36, 0.4);
   box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
-  margin-bottom: 4px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
 }
 
-/* Titres (h1 / h2) centrés */
-.dish-card h1,
-.dish-card h2,
-.dish-info h1 {
-  font-size: 1.25rem;
-  color: #ffffff;
-  margin: 0;
-  text-align: center; /* S'assure que le titre n'est plus à gauche */
-}
-
-/* Titre en jaune éclatant */
 .dish-card h1,
 .dish-card h2,
 .dish-info h1 {
   font-family: "Permanent Marker", cursive, sans-serif !important;
-  font-size: 1.35rem !important; /* Plus imposante par nature */
+  font-size: 1.35rem !important;
   font-weight: 400 !important;
   color: #facc15 !important;
   text-shadow: 0 0 6px rgba(251, 191, 36, 0.6);
   letter-spacing: 1px;
+  margin: 0 0 8px 0;
+  text-align: center;
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Description */
 .dish-card p,
 .dish-info p {
-  color: #f5e6d3;
-  font-size: 0.95rem;
-  margin: 0;
+  color: #fef3c7;
+  margin: 0 0 12px 0;
   max-width: 90%;
   text-align: center;
   font-family: "Patrick Hand", cursive, sans-serif !important;
-  font-size: 1.15rem !important; /* Taille idéale pour bien lire */
+  font-size: 1.1rem !important;
   font-weight: 400 !important;
-  color: #fef3c7 !important;
   text-shadow: 0 0 2px rgba(254, 243, 199, 0.3);
   letter-spacing: 0.5px;
+  flex-grow: 1;
 }
 
-/* Prix en Vert Menthe / Néon */
 .dish-price {
   font-weight: bold;
   font-size: 1.25rem;
-  color: #00ffcc; /* Vert menthe fluo très lumineux */
-  text-shadow: 0 0 8px rgba(0, 255, 204, 0.7); /* Lueur néon assortie */
+  color: #00ffcc;
+  text-shadow: 0 0 8px rgba(0, 255, 204, 0.7);
+  margin-bottom: 8px;
 }
 
-/* Statuts de disponibilité centrés */
-.status-available {
-  color: var(--success-color);
-  font-weight: 500;
-  margin: 0;
-  text-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
-}
-
-.status-unavailable {
-  color: var(--danger-color);
-  font-weight: 500;
-  margin: 0;
-  text-shadow: 0 0 5px rgba(239, 68, 68, 0.5);
-}
-
-/* Sélecteur de cuisson centré */
+/* Sélecteur de cuisson & Statuts */
 .cuisson-selector {
   display: flex;
   flex-direction: column;
@@ -299,76 +249,22 @@ h1 {
   box-shadow: 0 0 8px rgba(251, 191, 36, 0.3);
 }
 
-.dish-card button {
-  /* Police Permanent Marker avec police de secours manuscrite */
-  font-family: "Permanent Marker", cursive, sans-serif;
-  font-size: 1.05rem;
-  letter-spacing: 0.5px;
-
-  /* Style au repos : Jaune d'or */
-  background-color: #fbbf24;
-  color: #1b2620;
-  border: none;
-  border-radius: 12px;
-  padding: 10px 20px;
-  cursor: pointer;
-  margin-top: 6px;
-  align-self: center;
-
-  /* Transitions fluides pour la couleur, la taille et la lueur */
-  transition:
-    background-color 0.3s ease,
-    transform 0.2s ease,
-    box-shadow 0.3s ease;
-
-  /* Lueur jaune au repos */
-  box-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+.status-available {
+  color: var(--success-color);
+  font-weight: 500;
+  margin: 0;
+  text-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
 }
 
-.dish-card button:hover:not(:disabled) {
-  /* Passage au Vert Menthe / Cyan Néon au survol */
-  background-color: #00ffcc;
-  color: #1b2620;
-  transform: scale(1.05);
-
-  /* Lueur cyan néon intense */
-  box-shadow: 0 0 25px rgba(0, 255, 204, 0.9);
-}
-
-.dish-card button:disabled {
-  background-color: #223028;
-  color: #6b8273;
-  cursor: not-allowed;
-  box-shadow: none;
+.status-unavailable {
+  color: var(--danger-color);
+  font-weight: 500;
+  margin: 0;
+  text-shadow: 0 0 5px rgba(239, 68, 68, 0.5);
 }
 
 /* ==========================================
-   AGENCEMENT EN GRILLE POUR LES PLATS
-   ========================================== */
-
-/* Si vous utilisez un conteneur global de type .dishes-container */
-.dishes-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 20px;
-  width: 100%;
-}
-
-/* OU si vous préférez que cela s'applique directement à l'intérieur de chaque catégorie */
-.category-section {
-  background-color: #2d1e18;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-
-  /* Transformation de la section en grille pour les cartes de plats */
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 20px;
-}
-
-/* ==========================================
-   HEADER & PANIER (SURVOL ASIDE)
+4. HEADER & PANIER
    ========================================== */
 .menu-header {
   display: flex;
@@ -388,8 +284,8 @@ h1 {
 }
 
 .cart-icon-btn {
-  background-color: #39ff14; /* Vert vintage de tes cartes */
-  color: #facc15; /* Jaune éclatant */
+  background-color: #39ff14;
+  color: #facc15;
   border: 2px solid #fbbf24;
   padding: 10px 18px;
   border-radius: 20px;
@@ -406,10 +302,10 @@ h1 {
 }
 
 .cart-icon-btn:hover {
-  background-color: #00ffcc; /* Devient Vert Menthe / Cyan Néon au survol */
+  background-color: #00ffcc;
   color: #1b2620;
   transform: scale(1.05);
-  box-shadow: 0 0 20px rgba(0, 255, 204, 0.8); /* Lueur cyan néon intense */
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.8);
 }
 
 .cart-badge {
@@ -420,13 +316,12 @@ h1 {
   font-size: 0.85rem;
 }
 
-/* L'ASIDE QUI S'AFFICHE AU SURVOL */
 .cart-preview-aside {
   position: absolute;
   right: 0;
   top: 110%;
   width: 300px;
-  background-color: #1e120d; /* Marron panneau de contrôle */
+  background-color: #1e120d;
   border-radius: 12px;
   padding: 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
@@ -445,12 +340,16 @@ h1 {
   text-align: center;
 }
 
-.empty-cart {
+.empty-cart,
+.empty-cart-message,
+.empty-cart-hint {
   color: #f5e6d3;
   text-align: center;
   font-family: "Patrick Hand", cursive, sans-serif;
   font-size: 1.1rem;
   margin: 15px 0;
+  font-style: italic;
+  width: 100%;
 }
 
 .cart-preview-list {
@@ -510,304 +409,472 @@ h1 {
 }
 
 /* ==========================================
-   MODALE DE RÉCAPITULATIF (AU CLIC)
+5. MODALES
    ========================================== */
+.cart-modal-overlay,
 .checkout-modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.75);
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.85);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
+  z-index: 9999;
+  padding: 20px;
+  box-sizing: border-box;
   backdrop-filter: blur(5px);
 }
 
+.cart-modal-content,
 .checkout-modal {
-  background-color: #1e120d; /* Marron panneau de contrôle */
+  background-color: #1e120d;
   border: 2px solid #fbbf24;
   border-radius: 16px;
   padding: 30px;
-  width: 90%;
-  max-width: 550px; /* Légèrement élargi pour accueillir les boutons du panier confortablement */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-  color: #fef3c7;
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
   font-family: "Patrick Hand", cursive, sans-serif;
+  color: #fef3c7;
+  box-sizing: border-box;
 }
 
+.cart-modal-header,
 .checkout-modal h2 {
-  color: #facc15;
-  font-family: "Permanent Marker", cursive, sans-serif;
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   border-bottom: 2px dashed rgba(251, 191, 36, 0.3);
   padding-bottom: 10px;
   margin-top: 0;
+  margin-bottom: 15px;
+  font-family: "Permanent Marker", cursive, sans-serif;
+  color: #facc15;
+  font-size: 1.6rem;
+  text-shadow: 0 0 8px rgba(250, 204, 21, 0.4);
 }
 
-.checkout-modal ul {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 1.1rem;
-  max-height: 350px;
-  overflow-y: auto; /* Permet de scroller s'il y a beaucoup de plats */
-}
-
-.checkout-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px dashed rgba(245, 230, 211, 0.2);
-  padding-bottom: 8px;
-  gap: 10px;
-}
-
-/* Style des petits boutons d'action (+, -, 🗑️) dans la liste */
-.cart-actions {
-  display: flex;
-  gap: 5px;
-}
-
-.cart-actions button {
-  background-color: #2e1e17;
-  color: #fbbf24;
-  border: 1px solid #fbbf24;
-  border-radius: 6px;
-  padding: 4px 8px;
+.close-modal-btn {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 2rem;
   cursor: pointer;
-  font-weight: bold;
-  transition: background-color 0.2s;
+  line-height: 1;
+  padding: 0;
+  transition: transform 0.2s;
 }
 
-.cart-actions button:hover {
-  background-color: #fbbf24;
-  color: #1e120d;
+.close-modal-btn:hover {
+  transform: scale(1.15);
 }
 
-/* Bouton "Tout sélectionner / décocher" */
+.cart-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+
+.cart-select-all-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
 .select-all-btn {
-  background-color: transparent;
-  color: #00ffcc;
-  border: 1px dashed #00ffcc;
+  background-color: #2a1810;
+  color: #fbbf24;
+  border: 1px dashed #fbbf24;
   padding: 6px 12px;
   border-radius: 8px;
   cursor: pointer;
-  font-family: inherit;
+  font-family: "Patrick Hand", cursive, sans-serif;
   font-size: 1rem;
   transition: background-color 0.2s;
 }
 
 .select-all-btn:hover {
-  background-color: rgba(0, 255, 204, 0.1);
+  background-color: #fbbf24;
+  color: #121212;
 }
 
-/* Conteneur des deux boutons principaux en bas de la modale */
-.modal-buttons {
+.cart-items-count {
+  font-size: 1rem;
+  color: #f5e6d3;
+  opacity: 0.8;
+}
+
+.cart-items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
-  gap: 12px;
-  margin-top: 24px;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* Style commun pour les deux boutons de la modale */
-.modal-action-btn {
-  flex: 1; /* Partagent exactement la même largeur */
-  padding: 12px 20px;
-  font-family: "Permanent Marker", cursive, sans-serif;
-  font-size: 1.05rem;
-  font-weight: bold;
-  border-radius: 12px;
+.cart-item-row {
+  background-color: #2a1810;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.checkout-checkbox,
+.cart-item-row input[type="checkbox"] {
+  transform: scale(1.2);
   cursor: pointer;
-  border: none;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    filter 0.2s ease;
+}
+
+.cart-item-details {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cart-item-name {
+  font-weight: bold;
+  color: #fef3c7;
+  font-size: 1.1rem;
+}
+
+.cart-item-cuisson {
+  font-size: 0.85rem;
+  color: #facc15;
+}
+
+.cart-item-price {
+  font-family: "Permanent Marker", cursive, sans-serif;
+  color: #39ff14;
+  font-size: 1rem;
+}
+
+.cart-user-select,
+.checkout-user-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: #1e120d;
+  color: #fef3c7;
+  border: 1px solid #fbbf24;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.cart-user-select:hover,
+.cart-user-select:focus,
+.checkout-user-select:hover,
+.checkout-user-select:focus {
+  border-color: #39ff14;
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
+}
+
+.cart-user-select option,
+.checkout-user-select option {
+  background-color: #1e120d;
+  color: #fef3c7;
+}
+
+.cart-quantity-controls,
+.cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-btn,
+.remove-btn,
+.cart-actions button {
+  background-color: #1e120d;
+  color: #fbbf24;
+  border: 1px solid #fbbf24;
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.2s;
+}
+
+.qty-btn:hover,
+.remove-btn:hover,
+.cart-actions button:hover {
+  background-color: #39ff14;
+  color: #121212;
+  border-color: #39ff14;
+}
+
+.cart-item-qty {
+  font-weight: bold;
+  min-width: 20px;
   text-align: center;
 }
 
-/* Bouton de validation (Vert Poison Néon) */
-.validate-btn {
-  background-color: #39ff14;
-  color: #1b2620;
-  box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+.cart-modal-footer {
+  border-top: 1px dashed rgba(251, 191, 36, 0.4);
+  padding-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
-.validate-btn:hover {
-  filter: brightness(1.15);
-  transform: scale(1.03);
-  box-shadow: 0 0 25px rgba(57, 255, 20, 0.8);
-}
-
-/* Bouton de fermeture (Style sombre / ambré) */
-.close-btn {
-  background-color: #223028;
-  color: #fbbf24;
-  border: 2px solid #fbbf24;
-  box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
-}
-
-.close-btn:hover {
-  background-color: #2d3f35;
-  transform: scale(1.03);
-  box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
-}
-
-/* ==========================================
-   RESPONSIVE DESIGN (IPAD 11", IPAD 13" & DESKTOP)
-   ========================================== */
-
-/* --- IPAD 11 POUCES & IPAD 13 POUCES (Portait & Petites largeurs : de 768px à 1199px) --- */
-@media (min-width: 768px) and (max-width: 1199px) {
-  .category-section {
-    display: grid;
-    /* 2 colonnes bien équilibrées pour les tablettes */
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-
-  .category-section h2 {
-    grid-column: 1 / -1; /* Le titre prend toute la largeur au-dessus des 2 colonnes */
-  }
-
-  .dish-selector {
-    max-width: 950px; /* Largeur idéale pour respirer sur tablette */
-  }
-}
-
-/* --- IPAD 13 POUCES (en mode Paysage) & DESKTOP (À partir de 1200px) --- */
-@media (min-width: 1200px) {
-  .category-section {
-    display: grid;
-    /* 3 colonnes pour occuper parfaitement l'espace d'un grand écran ou d'un iPad 13" horizontal */
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  .category-section h2 {
-    grid-column: 1 / -1;
-  }
-
-  .dish-selector {
-    max-width: 1300px; /* S'élargit confortablement sur grand bureau / tablette géante */
-  }
-}
-
-/* --- TRÈS GRANDS DESKTOPS (À partir de 1600px, optionnel) --- */
-@media (min-width: 1600px) {
-  .category-section {
-    /* Passe à 4 colonnes si l'écran est vraiment très large */
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* ==========================================
-   AGENCEMENT EN GRILLE FORCÉ POUR TOUS LES APPAREILS
-   ========================================== */
-
-/* 1. Mobile par défaut : 1 colonne */
-.category-section {
-  background-color: #2d1e18;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-
-.category-section h2 {
-  grid-column: 1 / -1;
-  margin-top: 0;
-  border-bottom: 2px solid rgba(245, 230, 211, 0.15);
-  padding-bottom: 8px;
-}
-
-/* --- AMÉLIORATION ACCESSIBILITÉ MALVOYANTS --- */
-
-/* Titres plus audacieux et grands */
-.dish-card h1,
-.dish-card h2,
-.dish-info h1 {
-  font-size: 1.25rem !important;
-  font-weight: 700 !important;
-}
-
-/* Descriptions plus grandes et plus lisibles */
-.dish-card p,
-.dish-info p {
-  font-size: 1rem !important; /* On évite le texte trop petit */
-  color: #fef3c7 !important; /* Texte beige chaud très lisible sur fond vert vintage */
-}
-
-/* Prix très visible */
-.dish-price {
-  font-size: 1.25rem !important;
+.cart-total-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2rem;
   font-weight: bold;
 }
 
-/* 2. Tablette / iPad (768px à 1199px) : 2 colonnes + cartes réduites */
-/* --- TABLETTE / IPAD 11" & 13" (De 768px à 1199px) : 2 COLONNES + IMAGE AGRANDIE --- */
-@media (min-width: 768px) and (max-width: 1199px) {
-  .category-section {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    padding: 16px;
-  }
+.cart-total-amount {
+  color: #39ff14;
+  font-size: 1.3rem;
+  font-family: "Permanent Marker", cursive, sans-serif;
+}
 
+.cart-actions-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-btn,
+.modal-action-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  font-family: "Permanent Marker", cursive, sans-serif;
+  font-size: 1.05rem;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  transition:
+    transform 0.1s,
+    filter 0.2s;
+}
+
+.send-kitchen-btn,
+.validate-btn {
+  background-color: #39ff14;
+  color: #121212;
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.4);
+}
+
+.send-kitchen-btn:hover,
+.validate-btn:hover {
+  filter: brightness(1.1);
+  transform: scale(1.02);
+}
+
+.send-kitchen-btn.disabled {
+  background-color: #2a1a15;
+  color: #7f8c8d;
+  border: 2px solid #442a22;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.client-pay-btn.active {
+  background-color: #fbbf24;
+  color: #121212;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+}
+
+.client-pay-btn.active:hover {
+  filter: brightness(1.1);
+  transform: scale(1.02);
+}
+
+.client-pay-btn.disabled {
+  background-color: #2a1810;
+  color: #8c7365;
+  border: 1px dashed #8c7365;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================
+6. BANNIÈRES ET MESSAGES D'ÉTAT
+   ========================================== */
+.active-team-banner {
+  padding: 12px 20px;
+  background-color: #1e120d;
+  color: #fef3c7;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  border: 1px solid #fbbf24;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 20px;
+}
+
+.active-team-name {
+  color: #39ff14;
+}
+
+.order-status-banner-text {
+  margin-left: 15px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.order-status-banner-text.status-preparing,
+.status-preparing {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+  border: 1px solid #f59e0b;
+}
+
+.order-status-banner-text.status-ready,
+.status-ready {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+  border: 1px solid #3b82f6;
+}
+
+.order-status-banner-text.status-served,
+.status-served {
+  background-color: rgba(57, 255, 20, 0.2);
+  color: #39ff14;
+  border: 1px solid #39ff14;
+}
+
+.order-status-banner-text.status-partial,
+.status-partial {
+  background-color: rgba(168, 85, 247, 0.2);
+  color: #a855f7;
+  border: 1px solid #a855f7;
+}
+
+.loading-message,
+.error-message {
+  text-align: center;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.2rem;
+  padding: 40px;
+}
+
+.loading-message {
+  color: #fef3c7;
+}
+
+.error-message {
+  color: #ef4444;
+}
+
+/* ==========================================
+7. BOUTON JAUNE (devient BLEU ÉLECTRIQUE au survol)
+   ========================================== */
+.dish-card button,
+.add-to-cart-btn {
+  font-family: "Permanent Marker", cursive, sans-serif !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 0.5px !important;
+  background-color: #fbbf24 !important; /* 🟡 Jaune par défaut */
+  color: #1b2620 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 10px 20px !important;
+  cursor: pointer !important;
+  margin-top: auto !important; /* Aligne le bouton tout en bas de la carte uniformisée */
+  align-self: center !important;
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease !important;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.5) !important;
+}
+
+.dish-card button:hover:not(:disabled),
+.add-to-cart-btn:hover:not(:disabled) {
+  background-color: #00ffcc !important; /* ⚡ Bleu électrique / Turquoise au survol */
+  color: #1b2620 !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.9) !important;
+}
+
+.dish-card button:disabled,
+.add-to-cart-btn.disabled {
+  background-color: #223028 !important;
+  color: #6b8273 !important;
+  border-color: transparent !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* ==========================================
+8. BOUTON RÉINITIALISER / ANNULER (Bannière)
+   ========================================== */
+.active-team-banner button {
+  background-color: rgba(
+    239,
+    68,
+    68,
+    0.15
+  ) !important; /* 🔴 Fond rouge sombre transparent */
+  color: #ef4444 !important; /* 🔴 Texte rouge vif */
+  border: 1px solid #ef4444 !important; /* 🔴 Bordure rouge */
+  border-radius: 8px !important;
+  padding: 6px 14px !important;
+  font-family: "Patrick Hand", cursive, sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.2) !important;
+}
+
+.active-team-banner button:hover {
+  background-color: #ef4444 !important; /* 🔴 Devient entièrement rouge au survol */
+  color: #1c1411 !important; /* Texte sombre contrasté */
+  transform: scale(1.05) !important;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.6) !important; /* Effet néon rouge d'alerte */
+}
+
+/* ==========================================
+9. RESPONSIVE DESIGN (TABLETTES & DESKTOP)
+   ========================================== */
+@media (min-width: 768px) and (max-width: 1199px) {
   .dish-card {
     padding: 18px !important;
     border-radius: 22px !important;
-    gap: 12px !important;
-    margin: 6px 0 !important;
   }
 
-  /* 🖼️ IMAGE À 150px SUR TABLETTE (Bien visible et équilibrée) */
-  .dish-card img,
-  .dish-info img {
+  .dish-image {
     width: 150px !important;
     height: 150px !important;
-    border-radius: 15px !important;
   }
 
-  .dish-card h1,
-  .dish-card h2,
-  .dish-info h1 {
-    font-size: 1.15rem !important;
-  }
-
-  .dish-card p,
-  .dish-info p {
-    font-size: 0.9rem !important;
-  }
-
-  .dish-price {
-    font-size: 1.15rem !important;
-  }
-
-  .cuisson-selector {
-    font-size: 0.85rem !important;
-  }
-
-  .cuisson-selector select {
-    padding: 5px 10px !important;
-    font-size: 0.85rem !important;
-  }
-
-  .dish-card button {
-    padding: 8px 16px !important;
-    font-size: 0.9rem !important;
+  .dish-selector {
+    max-width: 950px;
   }
 }
-/* 3. Desktop (À partir de 1200px) : 3 colonnes */
+
 @media (min-width: 1200px) {
-  .category-section {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+  .dish-selector {
+    max-width: 1300px;
   }
 }

@@ -1,7 +1,13 @@
+/* Container Component
+Gestion globale des stocks d'ingrédients
+Orchestre la logique métier, le polling (rafraîchissement automatique) et les appels API
+*/
+
 import { useEffect, useState } from "react";
+import StockContainer from "./StockContainer";
 import "../../pages/StockPage.css"; // Feuille de style dédiée au Stock
 
-// Interface décrivant la structure d'un ingrédient dans db.json
+// --- INTERFACE TYPESCRIPT ---
 export interface Ingredient {
   id: string;
   name: string;
@@ -12,12 +18,19 @@ export interface Ingredient {
 }
 
 export function StockManager() {
-  // --- ÉTATS DU COMPOSANT ---
+  // ---------------------------------------------------------------------
+  // 1. ÉTATS DU COMPOSANT
+  // ---------------------------------------------------------------------
+  // État stockant la liste complète des ingrédients récupérés depuis l'API
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
+  // État booléen indiquant si l'application est en cours de chargement initial (true par défaut)
   const [loading, setLoading] = useState(true);
+  // État stockant la valeur entrée dans la barre de recherche
   const [searchTerm, setSearchTerm] = useState("");
 
-  // --- CHARGEMENT DES INGRÉDIENTS DEPUIS LE SERVEUR ---
+  // ---------------------------------------------------------------------
+  // 2. CHARGEMENT DES INGRÉDIENTS DEPUIS LE SERVEUR
+  // ---------------------------------------------------------------------
   const fetchIngredients = async () => {
     try {
       const response = await fetch("http://localhost:3001/ingredient");
@@ -33,7 +46,9 @@ export function StockManager() {
     }
   };
 
-  // --- POLLING : RAFRAÎCHISSEMENT AUTOMATIQUE ---
+  // ---------------------------------------------------------------------
+  // 3. POLLING : RAFRAÎCHISSEMENT AUTOMATIQUE (useEffect)
+  // ---------------------------------------------------------------------
   useEffect(() => {
     fetchIngredients();
 
@@ -46,7 +61,9 @@ export function StockManager() {
     return () => clearInterval(interval);
   }, []);
 
-  // --- MODIFICATION DE LA QUANTITÉ & SYNCHRONISATION DES PLATS ---
+  // ---------------------------------------------------------------------
+  // 4. MODIFICATION DE LA QUANTITÉ & SYNCHRONISATION DES PLATS
+  // ---------------------------------------------------------------------
   const handleUpdateQuantity = async (id: string, delta: number) => {
     const currentIng = ingredients.find((ing) => ing.id === id);
     if (!currentIng) return;
@@ -123,7 +140,9 @@ export function StockManager() {
     }
   };
 
-  // --- SUPPRESSION D'UN INGRÉDIENT ---
+  // ---------------------------------------------------------------------
+  // 5. SUPPRESSION D'UN INGRÉDIENT
+  // ---------------------------------------------------------------------
   const handleDeleteIngredient = async (id: string, name: string) => {
     const confirmDelete = window.confirm(
       `Voulez-vous vraiment supprimer l'ingrédient "${name}" des stocks ?`,
@@ -143,7 +162,9 @@ export function StockManager() {
     }
   };
 
-  // --- GESTION DE L'ÉTAT DE CHARGEMENT ---
+  // ---------------------------------------------------------------------
+  // 6. GESTION DE L'ÉTAT DE CHARGEMENT & FILTRAGE
+  // ---------------------------------------------------------------------
   if (loading) {
     return (
       <div className="stock-loading-wrapper">
@@ -154,12 +175,14 @@ export function StockManager() {
     );
   }
 
-  // --- FILTRAGE DES INGRÉDIENTS PAR RAPPORT À LA RECHERCHE ---
+  // Filtrage des ingrédients par rapport à la recherche textuelle
   const filteredIngredients = ingredients.filter((ing) =>
     ing.name.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
-  // --- RENDU VISUEL (JSX) ---
+  // ---------------------------------------------------------------------
+  // 7. RENDU DU CONTENEUR PRINCIPAL
+  // ---------------------------------------------------------------------
   return (
     <div className="stock-manager-container">
       {/* En-tête de la page de stock */}
@@ -185,84 +208,12 @@ export function StockManager() {
         />
       </div>
 
-      {/* Grille d'affichage des cartes d'ingrédients */}
-      <div className="stock-grid">
-        {filteredIngredients.map((ing) => {
-          // Détection automatique si le stock est inférieur ou égal au seuil critique
-          const isLowStock =
-            Number(ing.quantity) <= Number(ing.alert_threshold);
-
-          return (
-            <div
-              key={ing.id}
-              className={`stock-card ${isLowStock ? "low-stock" : ""}`}
-            >
-              <div>
-                {/* Haut de carte : Titre et badges (Alerte critique + Suppression) */}
-                <div className="stock-card-top">
-                  <h3 className="stock-card-title">{ing.name}</h3>
-                  <div className="stock-card-badges">
-                    {isLowStock && (
-                      <span className="stock-alert-badge">STOCK CRITIQUE</span>
-                    )}
-                    <button
-                      className="stock-delete-btn"
-                      onClick={() => handleDeleteIngredient(ing.id, ing.name)}
-                      title="Supprimer cet ingrédient"
-                    >
-                      🗑️
-                    </button>
-                  </div>
-                </div>
-                <p className="stock-card-mapping">
-                  <strong className="stock-mapping-highlight">
-                    Utilisé pour :
-                  </strong>{" "}
-                  {ing.dish_mapping}
-                </p>
-              </div>
-
-              {/* Pied de carte : Affichage de la quantité, boutons d'ajustement (+/-) et seuil min */}
-              <div className="stock-card-footer">
-                <div className="stock-quantity-group">
-                  <span
-                    className={`stock-quantity-value ${
-                      isLowStock ? "text-critical" : "text-normal"
-                    }`}
-                  >
-                    {ing.quantity}
-                  </span>{" "}
-                  <span className="stock-unit">{ing.unit}</span>
-                  {/* Boutons interactifs pour augmenter ou diminuer la quantité */}
-                  <div className="stock-action-buttons">
-                    <button
-                      className="stock-qty-btn decrease"
-                      onClick={() => handleUpdateQuantity(ing.id, -1)}
-                      title="Diminuer de 1"
-                    >
-                      -
-                    </button>
-                    <button
-                      className="stock-qty-btn increase"
-                      onClick={() => handleUpdateQuantity(ing.id, 1)}
-                      title="Augmenter de 1"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div className="stock-threshold">
-                  Seuil min :<br />
-                  <strong>
-                    {ing.alert_threshold} {ing.unit}
-                  </strong>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      {/* Délégation de l'affichage de la grille au composant StockContainer */}
+      <StockContainer
+        ingredients={filteredIngredients}
+        onUpdateQuantity={handleUpdateQuantity}
+        onDeleteIngredient={handleDeleteIngredient}
+      />
     </div>
   );
 }

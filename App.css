@@ -1,11 +1,20 @@
+/* ============================================================================
+   APLICATION GLOBALE — STYLES PRINCIPAUX (App.css)
+   Rôle : Définit l'habillage graphique global de l'application, l'arrière-plan 
+   général, la structure de la barre de navigation et l'identité visuelle 
+   (couleurs néon et effets de survol) de chaque lien de module.
+============================================================================ */
+
 /* Fond global de l'application */
 .app-container {
-  background-color: #121b16;
-  min-height: 100vh;
-  color: #fef3c7;
+  background-color: #1b2620; /* Teinte de fond sombre et chaleureuse */
+  min-height: 100vh; /* S'assure de couvrir toute la hauteur de l'écran */
+  color: #fef3c7; /* Couleur de texte par défaut (ivoire/doré clair) */
 }
 
-/* Barre de navigation globale */
+/* ============================================================================
+   BARRE DE NAVIGATION PRINCIPALE (.main-nav)
+   ============================================================================ */
 .main-nav {
   display: flex;
   gap: 20px;
@@ -13,42 +22,71 @@
   background-color: #1b2620;
   justify-content: center;
   align-items: center;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1); /* Légère démarcation subtile */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Effet de profondeur ombré */
 }
 
-/* Base des liens de navigation */
+/* ============================================================================
+   BASE DES LIENS DE NAVIGATION (.nav-link)
+   ============================================================================ */
 .nav-link {
   text-decoration: none;
   font-weight: bold;
-  font-family: "Permanent Marker", cursive, sans-serif;
+  font-family:
+    "Permanent Marker", cursive, sans-serif; /* Style typographique thématique */
   transition:
     transform 0.2s ease,
     filter 0.2s ease;
 }
 
+/* Effet de survol global sur les liens de la navbar */
 .nav-link:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.3);
+  transform: translateY(-2px); /* Légère élévation vers le haut au survol */
+  filter: brightness(1.3); /* Accentuation de la luminosité/effet néon */
 }
 
-/* Couleurs spécifiques par module */
+/* ============================================================================
+   COULEURS SPÉCIFIQUES PAR MODULE (Thématisation par onglet)
+   ============================================================================ */
+
+/* 1. Module Utilisateur (Jaune néon) */
+.nav-link.user {
+  color: #ccff00;
+  text-shadow: 0 0 8px rgba(204, 255, 0, 0.5);
+}
+
+/* 2. Module Table (Vert néon) */
+.nav-link.table {
+  color: #39ff14;
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
+}
+
+/* 3. Module Commande (Orange vif) */
 .nav-link.order {
+  color: #ff5722;
+  text-shadow: 0 0 8px rgba(255, 87, 34, 0.4);
+}
+
+/* 4. Module Cuisine (Rose néon) */
+.nav-link.kitchen {
   color: #ff007f;
   text-shadow: 0 0 8px rgba(255, 0, 127, 0.4);
 }
 
-.nav-link.kitchen {
-  color: #9d00ff;
-  text-shadow: 0 0 8px rgba(157, 0, 255, 0.4);
-}
-
+/* 5. Module Service (Violet néon) */
 .nav-link.service {
-  color: #00e5ff;
-  text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+  color: #a64dff;
+  text-shadow: 0 0 8px rgba(166, 77, 255, 0.5);
 }
 
+/* 6. Module Stock (Rouge néon) */
 .nav-link.stock {
-  color: #ff5722;
-  text-shadow: 0 0 8px rgba(255, 87, 34, 0.4);
+  color: #ff1744;
+  text-shadow: 0 0 8px rgba(255, 23, 68, 0.5);
+}
+
+/* 7. Module Archive (Bleu électrique) */
+.nav-link.archive {
+  color: #00d2ff;
+  text-shadow: 0 0 8px rgba(0, 210, 255, 0.6);
 }
