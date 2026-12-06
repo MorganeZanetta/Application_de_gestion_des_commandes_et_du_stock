@@ -15,6 +15,7 @@
 .archive-container h1 {
   margin-bottom: 20px;
   color: #fbbf24;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
   font-size: 1.8rem;
   font-family: "Permanent Marker", cursive, sans-serif;
   text-align: center;

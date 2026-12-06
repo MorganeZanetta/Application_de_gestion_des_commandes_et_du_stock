@@ -1,18 +1,29 @@
+/* ============================================================================
+   FEUILLE DE STYLE : StockPage.css
+   Rôle principal : 
+   - Centralise l'habillage graphique de la page de gestion des stocks et de la carte.
+   - Applique une charte graphique cohérente de type rétro/restaurant (Permanent Marker, Patrick Hand).
+   - Gère l'agencement des conteneurs, des grilles d'ingrédients, des modales et des boutons.
+============================================================================ */
+
 /* ==========================================
-   GESTION DES STOCKS - STYLES GLOBAUX & CARTES
+   1. CONTENEUR PRINCIPAL ET GLOBAL
    ========================================== */
 
 .stock-manager-container {
   padding: 30px;
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 0 auto; /* Centre le conteneur horizontalement sur la page */
 }
 
-/* Chargement */
+/* ==========================================
+   2. ÉTATS DE CHARGEMENT (LOADING)
+   ========================================== */
+
 .stock-loading-wrapper {
   text-align: center;
   padding: 50px;
-  color: #39ff14;
+  color: #39ff14; /* Vert néon distinctif */
 }
 
 .stock-loading-text {
@@ -20,37 +31,67 @@
   font-family: "Permanent Marker", cursive, sans-serif;
 }
 
-/* Header avec alignement propre et espacement pour éviter que le bouton ne "mange" le titre */
+/* ==========================================
+   3. EN-TÊTE ET ACTIONS PRINCIPALES
+   ========================================== */
+
+/* En-tête : Titre centré, boutons d'action sur la ligne du dessous */
 .stock-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px; /* Empêche les éléments de se coller ou d'empiéter l'un sur l'autre */
-  margin-bottom: 30px;
+  flex-direction: column;
+  align-items: center; /* Centre les éléments enfants horizontalement */
+  gap: 15px;
+  margin-bottom: 25px;
+  text-align: center;
 }
 
-/* Titre avec autorisaton de s'adapter si la largeur d'écran diminue */
+/* Titre principal centré avec police rétro et effet lumineux */
 .stock-title {
   font-family: "Permanent Marker", cursive, sans-serif;
-  color: #facc15;
+  color: #fbbf24; /* Jaune chaud style enseigne de restaurant */
   text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
   margin: 0;
-  font-size: 1.8rem; /* Ajustement optionnel si le titre est trop massif */
-  flex: 1; /* Permet au titre d'occuper son espace naturel sans écraser le bouton */
+  font-size: 1.8rem;
+  text-align: center;
+  width: 100%;
 }
 
-/* Bouton actualiser ultra-compact en largeur */
-.stock-refresh-btn {
-  padding: 2px 6px;
-  width: fit-content;
-  flex-shrink: 0; /* IMPÉRATIF : Empêche le bouton de déborder ou de se faire écraser */
-  font-size: 0.95rem;
-  line-height: 1.2;
-  border-radius: 6px;
-  white-space: nowrap;
+/* Barre de boutons d'action sous le titre (centrée également) */
+.stock-header-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap; /* Permet le retour à la ligne sur petits écrans */
+  justify-content: center;
+  width: 100%;
 }
 
-/* Recherche */
+/* Style de base pour les boutons d'action de l'en-tête */
+.stock-header-actions button {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.05rem;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 2px solid #fbbf24;
+  background-color: #1e120d; /* Fond brun foncé / bistrot */
+  color: #fef3c7; /* Texte crème clair */
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: all 0.2s ease;
+}
+
+/* Effet au survol des boutons d'en-tête (passage en vert néon) */
+.stock-header-actions button:hover {
+  background-color: #39ff14;
+  color: #121b16;
+  border-color: #39ff14;
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.4);
+  transform: translateY(-2px); /* Léger effet de soulèvement */
+}
+
+/* ==========================================
+   4. BARRE DE RECHERCHE
+   ========================================== */
+
 .stock-search-wrapper {
   margin-bottom: 25px;
 }
@@ -69,19 +110,26 @@
   box-sizing: border-box;
 }
 
+/* Changement de bordure au focus pour indiquer l'activité */
 .stock-search-input:focus {
   border-color: #39ff14;
   box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
 }
 
-/* Grille */
+/* ==========================================
+   5. GRILLE ET CARTES D'INGRÉDIENTS
+   ========================================== */
+
 .stock-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(280px, 1fr)
+  ); /* Grille adaptative */
   gap: 20px;
 }
 
-/* Carte d'ingrédient */
+/* Carte individuelle d'un ingrédient */
 .stock-card {
   background-color: #1e120d;
   border: 2px solid #fbbf24;
@@ -102,13 +150,41 @@
   transform: translateY(-3px);
 }
 
-/* Badges et actions de haut de carte */
+/* Haut de carte (titre + badges) */
+.stock-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.stock-card-title {
+  margin: 0 0 8px 0;
+  color: #facc15;
+  font-size: 1.3rem;
+  font-family: "Permanent Marker", cursive, sans-serif;
+}
+
 .stock-card-badges {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+/* Badge d'alerte rouge en cas de stock critique */
+.stock-alert-badge {
+  background-color: #ef4444;
+  color: white;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-family: sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+}
+
+/* Bouton de suppression spécifique à une carte */
 .stock-delete-btn {
   background: transparent;
   border: none;
@@ -126,13 +202,64 @@
   transform: scale(1.15);
 }
 
-/* Groupe de quantité & boutons + / - */
+/* Mapping textuel des plats liés à l'ingrédient */
+.stock-card-mapping {
+  margin: 0 0 15px 0;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.stock-mapping-highlight {
+  color: #00ffcc; /* Cyan/Turquoise pour faire ressortir les noms de plats */
+}
+
+/* ==========================================
+   6. CONTRÔLE DES QUANTITÉS (+ / -)
+   ========================================== */
+
+.stock-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed rgba(251, 191, 36, 0.3);
+  padding-top: 12px;
+  margin-top: 10px;
+}
+
 .stock-quantity-group {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+.stock-quantity-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  font-family: "Permanent Marker", cursive, sans-serif;
+}
+
+/* Couleurs dynamiques de la quantité selon le niveau */
+.text-normal {
+  color: #39ff14; /* Vert si stock OK */
+}
+
+.text-critical {
+  color: #ef4444; /* Rouge si stock épuisé/critique */
+}
+
+.stock-unit {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.stock-threshold {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  text-align: right;
+  line-height: 1.2;
+}
+
+/* Boutons d'incrémentation/décrémentation (+ et -) */
 .stock-action-buttons {
   display: flex;
   gap: 4px;
@@ -169,80 +296,228 @@
   box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
 }
 
-/* État stock critique */
+/* Modification globale de la carte si le stock est bas */
 .stock-card.low-stock {
   border-color: #ef4444;
   box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
 }
 
-.stock-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
+/* ==========================================
+   7. SECTION DE GESTION DES PLATS (CARTE ACTUELLE)
+   ========================================== */
+
+.stock-courses-section {
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #1e120d;
+  border: 2px solid #fbbf24;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
-.stock-card-title {
-  margin: 0 0 8px 0;
-  color: #facc15;
-  font-size: 1.3rem;
+.stock-courses-section-title {
   font-family: "Permanent Marker", cursive, sans-serif;
+  color: #facc15;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  text-align: center;
 }
 
-.stock-alert-badge {
-  background-color: #ef4444;
-  color: white;
-  font-size: 0.75rem;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-weight: bold;
-  font-family: sans-serif;
-  white-space: nowrap;
-  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+.stock-courses-empty {
+  text-align: center;
+  color: #fef3c7;
+  opacity: 0.7;
+  font-family: "Patrick Hand", cursive;
 }
 
-.stock-card-mapping {
-  margin: 0 0 15px 0;
-  font-size: 0.95rem;
-  opacity: 0.85;
+.stock-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
 }
 
-.stock-mapping-highlight {
-  color: #00ffcc;
-}
-
-/* Pied de carte */
-.stock-card-footer {
+.stock-course-item-card {
+  background-color: #2a1912;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: 10px;
+  padding: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px dashed rgba(251, 191, 36, 0.3);
-  padding-top: 12px;
-  margin-top: 10px;
+  font-family: "Patrick Hand", cursive;
+  color: #fef3c7;
 }
 
-.stock-quantity-value {
-  font-size: 1.8rem;
-  font-weight: bold;
-  font-family: "Permanent Marker", cursive, sans-serif;
-}
-
-.text-normal {
-  color: #39ff14;
-}
-
-.text-critical {
-  color: #ef4444;
-}
-
-.stock-unit {
+.stock-course-item-name {
   font-size: 1.1rem;
-  opacity: 0.9;
+  font-weight: bold;
 }
 
-.stock-threshold {
-  font-size: 0.85rem;
-  opacity: 0.75;
-  text-align: right;
-  line-height: 1.2;
+.stock-course-delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.stock-course-delete-btn:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  transform: scale(1.15);
+}
+
+/* ==========================================
+   8. FORMULAIRES ET MODALES D'ADMINISTRATION
+   ========================================== */
+
+/* Style unifié des champs de saisie à l'intérieur des modales */
+.cart-modal-body input[type="text"],
+.cart-modal-body input[type="number"],
+.cart-modal-body textarea,
+.cart-modal-body select {
+  background-color: #2a1912;
+  border: 1px solid #fbbf24;
+  border-radius: 8px;
+  color: #fef3c7;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1rem;
+  outline: none;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+}
+
+.cart-modal-body input:focus,
+.cart-modal-body textarea:focus,
+.cart-modal-body select:focus {
+  border-color: #39ff14;
+  box-shadow: 0 0 8px rgba(57, 255, 20, 0.3);
+}
+
+.cart-modal-body label {
+  font-family: "Patrick Hand", cursive, sans-serif;
+  color: #facc15;
+  font-size: 1.1rem;
+}
+
+/* Dimensions des boîtes de modales */
+.stock-modal-box {
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.stock-modal-box.large {
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-help-text {
+  font-size: 0.8rem;
+  color: #fef3c7;
+  opacity: 0.7;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Listes à cocher déroulantes (pour le mapping et les recettes) */
+.checkbox-scroll-container {
+  max-height: 150px;
+  overflow-y: auto;
+  border: 1px solid #fbbf24;
+  background-color: #2a1912;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+}
+
+.checkbox-empty-text {
+  font-size: 0.9rem;
+  color: #fef3c7;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.checkbox-item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.checkbox-label-text {
+  cursor: pointer;
+  color: #fef3c7;
+  font-size: 0.95rem;
+}
+
+/* Zone d'import de fichier / assets */
+.file-input-wrapper {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.file-text-input {
+  flex: 1;
+}
+
+.file-browse-btn {
+  background: #fbbf24;
+  color: #121212;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  font-family: "Patrick Hand", cursive;
+}
+
+/* Pieds de modales & boutons de validation / annulation */
+.cart-modal-footer {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.action-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+}
+
+.action-btn.cancel-btn {
+  background: #ccc;
+  color: #121212;
+}
+
+.action-btn.submit-btn {
+  background: #2ecc71;
+  color: white;
+}
+
+.action-btn.submit-btn:hover {
+  background: #27ae60;
 }

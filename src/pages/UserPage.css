@@ -35,11 +35,23 @@
 
 .user-title {
   font-family: "Permanent Marker", cursive, sans-serif;
-  color: #facc15;
+  color: #fbbf24;
   text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
   margin: 0;
   font-size: 1.8rem;
   flex: 1;
+}
+
+/* Titre */
+.creation-header {
+  margin-bottom: 15px;
+  justify-content: center; /* Centre le contenu horizontalement dans le header */
+}
+
+.creation-title {
+  font-size: 1.4rem;
+  text-align: center; /* Centre le texte du titre */
+  width: 100%;
 }
 
 /* Grille des utilisateurs */
@@ -124,6 +136,11 @@
   color: #fef3c7;
 }
 
+.saved-teams-panel {
+  margin-bottom: 30px;
+  border-style: solid;
+}
+
 .selected-table-panel h3 {
   margin-top: 0;
   margin-bottom: 10px;
@@ -139,7 +156,60 @@
   opacity: 0.9;
 }
 
-/* Bouton d'action principal */
+.empty-teams-text {
+  font-style: italic;
+  opacity: 0.7;
+  margin: 0;
+}
+
+/* Styles spécifiques pour la liste des équipes enregistrées */
+.saved-teams-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.team-item-card {
+  background-color: #2a1810;
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.team-item-card.active-team {
+  border: 2px solid #39ff14;
+}
+
+.team-item-info {
+  text-align: left;
+}
+
+.team-item-name {
+  color: #facc15;
+  font-size: 1.1rem;
+}
+
+.team-active-label {
+  color: #39ff14;
+  font-size: 0.9rem;
+}
+
+.team-members-text {
+  margin: 4px 0 0 0;
+  font-size: 0.95rem;
+}
+
+.team-item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Bouton d'action principal de base */
 .action-btn {
   background-color: #39ff14;
   color: #121212;
@@ -159,4 +229,58 @@
   background-color: #2eb810;
   box-shadow: 0 0 15px rgba(57, 255, 20, 0.8);
   transform: scale(1.02);
+}
+
+/* --- BOUTON "ACTIVER" : ORANGE PAR DÉFAUT (Priorité renforcée) --- */
+.team-item-actions .action-btn.team-activate-btn {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  background-color: #fbbf24 !important; /* Orange / Jaune chaud forcé */
+  color: #121212 !important;
+}
+
+.team-item-actions .action-btn.team-activate-btn:hover {
+  background-color: #f59e0b !important;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.8);
+}
+
+/* --- BOUTON LORSQU'IL EST ACTIF : VERT VIF --- */
+.team-item-actions .action-btn.team-activate-btn.active-team-btn {
+  background-color: #39ff14 !important; /* Vert néon lumineux forcé */
+  color: #121212 !important;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.8);
+  cursor: default;
+}
+
+/* --- BOUTON "SUPPRIMER" : ROUGE VIF --- */
+.team-item-actions .action-btn.team-delete-btn {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  background-color: #ef4444 !important; /* Rouge alerte forcé */
+  color: #ffffff !important; /* Texte en blanc pour un contraste parfait */
+}
+
+.team-item-actions .action-btn.team-delete-btn:hover {
+  background-color: #dc2626 !important; /* Rouge plus foncé au survol */
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.8);
+}
+
+/* Zone de saisie du nom de l'équipe */
+.team-input-wrapper {
+  margin: 15px 0;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.team-name-input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #fbbf24;
+  background-color: #121212;
+  color: #fef3c7;
+  font-family: inherit;
+  font-size: 1rem;
+  width: 250px;
 }

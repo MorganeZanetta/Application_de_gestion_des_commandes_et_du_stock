@@ -1,16 +1,26 @@
 /* ============================================================================
-   OrderQueue Component - OrderQueue.tsx
-   Rôle : Gère la file d'attente globale des commandes en cuisine :
-   - Récupère en continu (polling de 3s) les commandes dont le statut est "en_cours".
-   - Délègue l'affichage et la validation de chaque ticket au composant KitchenOrderCard.
-   - Met à jour le serveur lors de l'envoi d'une commande vers le service.
+   NOM DU COMPOSANT : OrderQueue
+   FICHIER : OrderQueue.tsx
+   
+   DESCRIPTION & RÔLE :
+   - Gère la file d'attente globale des commandes en cuisine.
+   - Interroge régulièrement l'API (polling toutes les 3 secondes) pour récupérer 
+     uniquement les commandes en cours de préparation (statut "en_cours").
+   - Transmet les données de chaque commande au composant enfant KitchenOrderCard.
+   - Permet de valider l'envoi d'une commande vers le service (passage au statut "prete") 
+     en informant l'utilisateur via une notification Toast élégante.
 ============================================================================ */
 
 import { useEffect, useState } from "react";
 import KitchenOrderCard from "./KitchenOrderCard";
+import { useToast } from "../../context/ToastContext"; // Hook personnalisé pour l'affichage des notifications Toast
 import "../../pages/KitchenPage.css";
 
-// Interface représentant un article individuel dans une commande (id mis en string | number)
+// --- INTERFACES TYPESCRIPT ---
+
+/**
+ * Représente un article individuel commandé (plat, boisson, etc.).
+ */
 interface OrderItem {
   id: string | number;
   name: string;
@@ -19,36 +29,48 @@ interface OrderItem {
   category_id: number;
 }
 
-// Interface représentant une commande globale (identifiée par son id unique)
+/**
+ * Représente une commande globale passée par une table.
+ */
 interface Order {
   id: string;
   table_id?: number | string;
-  status: string;
+  status: string; // Ex: "en_cours", "prete", etc.
   items: OrderItem[];
 }
 
 export function OrderQueue() {
-  // ---------------------------------------------------------------------
-  // 1. ÉTATS DU COMPOSANT
-  // ---------------------------------------------------------------------
-  const [orders, setOrders] = useState<Order[]>([]); // Liste des commandes en attente de préparation
+  // Récupération de la fonction d'affichage des notifications Toast
+  const { showToast } = useToast();
 
-  // État mémorisant si chaque plat individuel est prêt (Clé : "orderId-itemIndex")
+  // ---------------------------------------------------------------------
+  // 1. ÉTATS LOCAUX DU COMPOSANT (Hooks useState)
+  // ---------------------------------------------------------------------
+
+  // Stocke la liste des commandes en attente de préparation en cuisine
+  const [orders, setOrders] = useState<Order[]>([]);
+
+  // Dictionnaire mémorisant l'état de validation ("coché / prêt") de chaque plat individuel
+  // Clé composite sous la forme : "orderId-itemIndex"
   const [dishesReadyState, setDishesReadyState] = useState<{
     [key: string]: boolean;
   }>({});
-  const [loading, setLoading] = useState(true); // Indicateur de chargement initial
+
+  // Indicateur de chargement asynchrone pour l'affichage initial de la file
+  const [loading, setLoading] = useState(true);
 
   // ---------------------------------------------------------------------
-  // 2. CHARGEMENT ET POLLING DES COMMANDES EN ATTENTE
+  // 2. CHARGEMENT ET POLLING AUTOMATIQUE DES COMMANDES
   // ---------------------------------------------------------------------
   useEffect(() => {
     const fetchActiveOrders = async () => {
       try {
+        // Interrogation du serveur json-server (port 3001)
         const res = await fetch("http://localhost:3001/order");
         if (res.ok) {
           const data: Order[] = await res.json();
-          // Filtrage pour ne garder que les commandes qui nécessitent une préparation en cuisine ("en_cours")
+
+          // Filtrage rigoureux : on ne garde que les commandes à préparer ("en_cours")
           const activeOrders = data.filter(
             (order) => order.status === "en_cours",
           );
@@ -56,27 +78,35 @@ export function OrderQueue() {
         }
       } catch (err) {
         console.error(
-          "Erreur lors de la récupération de la file d'attente :",
+          "Erreur lors de la récupération de la file d'attente cuisine :",
           err,
         );
+        showToast(
+          "Erreur de connexion avec le serveur des commandes.",
+          "error",
+        );
       } finally {
+        // Désactivation du loader dans tous les cas après la première tentative
         setLoading(false);
       }
     };
 
-    // Chargement initial au montage du composant
+    // Premier chargement immédiat au montage du composant
     fetchActiveOrders();
 
-    // Polling toutes les 3 secondes pour afficher les nouvelles commandes en direct
+    // Mise en place d'un polling (actualisation en arrière-plan toutes les 3 secondes)
     const interval = setInterval(fetchActiveOrders, 3000);
 
-    // Fonction de nettoyage exécutée lors du démontage du composant
+    // Fonction de nettoyage (cleanup) exécutée lors du démontage du composant
     return () => clearInterval(interval);
-  }, []);
+  }, [showToast]);
 
   // ---------------------------------------------------------------------
-  // 3. GESTION DU CHANGEMENT D'ÉTAT D'UN PLAT (Coché / Prêt)
+  // 3. GESTION DU CHANGEMENT D'ÉTAT D'UN PLAT (Validation / Coché)
   // ---------------------------------------------------------------------
+  /**
+   * Met à jour l'état de préparation d'un plat spécifique à l'intérieur d'un ticket.
+   */
   const handleDishStatusChange = (
     orderId: string,
     itemIndex: number,
@@ -89,8 +119,12 @@ export function OrderQueue() {
   };
 
   // ---------------------------------------------------------------------
-  // 4. TRANSITION DE STATUT : ENVOI VERS LE SERVICE
+  // 4. ACTION MÉTIER : TRANSITION DE STATUT VERS LE SERVICE
   // ---------------------------------------------------------------------
+  /**
+   * Change le statut d'une commande de "en_cours" à "prete", la retire
+   * de la file d'attente locale et affiche une notification de succès.
+   */
   const handleSendOrder = async (orderId: string) => {
     try {
       const response = await fetch(`http://localhost:3001/order/${orderId}`, {
@@ -100,17 +134,20 @@ export function OrderQueue() {
       });
 
       if (response.ok) {
-        // Retire immédiatement la commande de la file d'attente locale une fois envoyée
+        // Suppression immédiate de la commande de la liste locale pour un retour visuel instantané
         setOrders((prev) => prev.filter((ord) => ord.id !== orderId));
-        alert("Commande envoyée avec succès en salle ! 🎉");
+
+        // Notification Toast de succès remplaçant l'ancien alert()
+        showToast("Commande envoyée avec succès en salle ! 🎉", "success");
       }
     } catch (err) {
       console.error("Erreur lors de l'envoi de la commande :", err);
+      showToast("Impossible d'envoyer la commande au service.", "error");
     }
   };
 
   // ---------------------------------------------------------------------
-  // 5. RENDU CONDITIONNEL : CHARGEMENT
+  // 5. RENDU CONDITIONNEL : CHARGEMENT EN COURS (Loader)
   // ---------------------------------------------------------------------
   if (loading) {
     return (
@@ -119,23 +156,25 @@ export function OrderQueue() {
   }
 
   // ---------------------------------------------------------------------
-  // 6. RENDU GRAPHIQUE PRINCIPAL
+  // 6. RENDU GRAPHIQUE PRINCIPAL (JSX)
   // ---------------------------------------------------------------------
   return (
     <div className="order-queue-container">
-      <h2>📋 File d'attente Cuisine</h2>
+      <h1>📋 File d'attente Cuisine</h1>
 
+      {/* Si aucune commande n'est en attente, affichage d'un message textuel */}
       {orders.length === 0 ? (
         <p className="empty-message">
           Aucune commande en attente de préparation.
         </p>
       ) : (
+        /* Affichage de la grille contenant toutes les cartes de commandes actives */
         <div className="queue-grid">
           {orders.map((order, index) => (
             <KitchenOrderCard
               key={order.id}
               orderId={order.id}
-              displayNumber={index + 1}
+              displayNumber={index + 1} // Numérotation séquentielle visuelle (#1, #2, etc.)
               tableId={order.table_id}
               status={order.status}
               items={order.items}

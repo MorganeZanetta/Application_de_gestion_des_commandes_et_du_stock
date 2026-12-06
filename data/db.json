@@ -85,7 +85,7 @@
       "description": "Fines tranches de tomates anciennes colorées, huile d'olive extra vierge et feuilles de basilic frais.",
       "price": 8,
       "category_id": 1,
-      "availability": false,
+      "availability": true,
       "stock": 8
     },
     {
@@ -95,7 +95,7 @@
       "description": "Soupe froide rafraîchissante à base de tomates, poivrons et concombre, servie avec ses croûtons aillés.",
       "price": 7.5,
       "category_id": 1,
-      "availability": false
+      "availability": true
     },
     {
       "id": "35",
@@ -365,6 +365,15 @@
       "description": "Bouteille d'eau minérale plate fraîche et pure.",
       "price": 4,
       "category_id": 7,
+      "availability": true
+    },
+    {
+      "id": "37",
+      "name": "Test",
+      "description": "",
+      "price": 10,
+      "category_id": 1,
+      "image": "/src/assets/images/id_0_logo.jpg",
       "availability": true
     }
   ],
@@ -673,6 +682,11 @@
       "id": "61",
       "course_id": 36,
       "ingredient_id": 33
+    },
+    {
+      "id": "62",
+      "course_id": 37,
+      "ingredient_id": 52
     }
   ],
   "ingredient": [
@@ -695,7 +709,7 @@
     {
       "id": "3",
       "name": "Potiron",
-      "quantity": 4,
+      "quantity": 3,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Velouté de Potiron aux Châtaignes"
@@ -703,7 +717,7 @@
     {
       "id": "4",
       "name": "Châtaignes",
-      "quantity": 4,
+      "quantity": 3,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Velouté de Potiron aux Châtaignes"
@@ -727,7 +741,7 @@
     {
       "id": "7",
       "name": "Pain bruschetta",
-      "quantity": 3,
+      "quantity": 4,
       "unit": "unités",
       "alert_threshold": 2,
       "dish_mapping": "Bruschetta Tomates et Mozzarella"
@@ -735,7 +749,7 @@
     {
       "id": "8",
       "name": "Tomates",
-      "quantity": 0,
+      "quantity": 5,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Bruschetta Tomates et Mozzarella, Carpaccio de Tomates anciennes et Basilic frais, Gaspacho Andalou et Croûtons à l'Ail"
@@ -743,7 +757,7 @@
     {
       "id": "9",
       "name": "Mozzarella",
-      "quantity": 3,
+      "quantity": 5,
       "unit": "boules",
       "alert_threshold": 2,
       "dish_mapping": "Bruschetta Tomates et Mozzarella"
@@ -1055,7 +1069,7 @@
     {
       "id": "48",
       "name": "Basilic frais",
-      "quantity": 2,
+      "quantity": 3,
       "unit": "bouquets",
       "alert_threshold": 2,
       "dish_mapping": "Carpaccio de Tomates anciennes et Basilic frais"
@@ -1063,7 +1077,7 @@
     {
       "id": "49",
       "name": "Légumes pour Wok (Pousses de soja, poivrons, carottes)",
-      "quantity": 3,
+      "quantity": 4,
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Wok de Légumes croquants au Soja"
@@ -1083,6 +1097,14 @@
       "unit": "kg",
       "alert_threshold": 2,
       "dish_mapping": "Linguine à l'Encre de Seiche et Crevettes"
+    },
+    {
+      "id": "52",
+      "name": "Test",
+      "quantity": 6,
+      "unit": "kg",
+      "alert_threshold": 5,
+      "dish_mapping": "Test"
     }
   ],
   "table": [
@@ -1117,110 +1139,11 @@
   ],
   "order": [
     {
-      "id": "MV419BRfLo0",
+      "id": "Sg1egSExNjw",
       "table_id": 2,
       "items": [
         {
-          "cartItemId": "6-bleue-1796269750033-up5b3",
-          "id": "6",
-          "name": "Côte de Bœuf Grillée (pour 2 pers.)",
-          "image": "/src/assets/images/id_6_cote_de_boeuf.jpg",
-          "description": "Belle pièce de bœuf tendre et juteuse grillée au feu de bois, parfaite pour les amateurs de viande.",
-          "price": 42,
-          "category_id": 2,
-          "availability": true,
-          "quantity": 1,
-          "selectedCuisson": "bleue",
-          "assignedUserId": "1",
-          "itemStatus": "en_preparation"
-        },
-        {
-          "cartItemId": "8-saignante-1796269753983-46qq8",
-          "id": "8",
-          "name": "Tournedos Rossini",
-          "image": "/src/assets/images/id_8_tournedos_rossini.webp",
-          "description": "Tendre pavé de bœuf surmonté d'une tranche de foie gras poêlé et de sa sauce aux truffes.",
-          "price": 24.5,
-          "category_id": 2,
-          "availability": true,
-          "quantity": 1,
-          "selectedCuisson": "saignante",
-          "assignedUserId": "2",
-          "itemStatus": "en_preparation"
-        }
-      ],
-      "total_amount": 66.5,
-      "user_ids": [
-        "1",
-        "2"
-      ],
-      "status": "payée",
-      "created_at": "03/12/2026 04:49:27",
-      "paid_at": "03/12/2026 18:00:32"
-    },
-    {
-      "id": "rtQvByE7TGc",
-      "table_id": 4,
-      "items": [
-        {
-          "cartItemId": "34-aucune-1796347010078-vn6cv",
-          "id": "34",
-          "name": "Gaspacho Andalou et Croûtons à l'Ail",
-          "image": "/src/assets/images/id_34_gaspacho.jpeg",
-          "description": "Soupe froide rafraîchissante à base de tomates, poivrons et concombre, servie avec ses croûtons aillés.",
-          "price": 7.5,
-          "category_id": 1,
-          "availability": true,
-          "quantity": 1,
-          "selectedCuisson": "aucune",
-          "assignedUserId": "4",
-          "itemStatus": "en_preparation"
-        },
-        {
-          "cartItemId": "35-aucune-1796347010929-0gt9w",
-          "id": "35",
-          "name": "Wok de Légumes croquants au Soja",
-          "image": "/src/assets/images/id_35_wok_legumes.jpeg",
-          "description": "Légumes de saison sautés au wok, relevés d'une sauce soja parfumée et de graines de sésame.",
-          "price": 13.5,
-          "category_id": 1,
-          "availability": true,
-          "quantity": 1,
-          "selectedCuisson": "aucune",
-          "assignedUserId": "3",
-          "itemStatus": "en_preparation"
-        }
-      ],
-      "total_amount": 21,
-      "user_ids": [
-        "3",
-        "4"
-      ],
-      "status": "payée",
-      "created_at": "04/12/2026 02:16:59",
-      "paid_at": "04/12/2026 02:23:40"
-    },
-    {
-      "id": "uGM9eyy4Kuc",
-      "table_id": 4,
-      "items": [
-        {
-          "cartItemId": "4-aucune-1796346912045-hec3f",
-          "id": "4",
-          "name": "Bruschetta Tomates et Mozzarella",
-          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
-          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
-          "price": 8.5,
-          "category_id": 1,
-          "availability": true,
-          "stock": 37,
-          "quantity": 1,
-          "selectedCuisson": "aucune",
-          "assignedUserId": "1",
-          "itemStatus": "en_preparation"
-        },
-        {
-          "cartItemId": "33-aucune-1796346912929-pzn84",
+          "cartItemId": "33-aucune-1796510257853-lqkdv",
           "id": "33",
           "name": "Carpaccio de Tomates anciennes et Basilic frais",
           "image": "/src/assets/images/id_33_carpaccio_tomates_basilic.jpg",
@@ -1231,125 +1154,24 @@
           "stock": 8,
           "quantity": 1,
           "selectedCuisson": "aucune",
-          "assignedUserId": "2",
-          "itemStatus": "en_preparation"
-        }
-      ],
-      "total_amount": 16.5,
-      "user_ids": [
-        "1",
-        "2"
-      ],
-      "status": "payée",
-      "created_at": "04/12/2026 02:17:12",
-      "paid_at": "04/12/2026 02:23:23"
-    },
-    {
-      "id": "CbkNHSfnbxQ",
-      "table_id": 4,
-      "items": [
-        {
-          "cartItemId": "36-aucune-1796348578807-nt6rg",
-          "id": "36",
-          "name": "Tian de Légumes du Soleil gratiné",
-          "image": "/src/assets/images/id_36_tian.jpeg",
-          "description": "Courgettes, tomates et aubergines rôties au four, nappées d'huile d'olive et de mozzarella gratinée.",
-          "price": 14,
-          "category_id": 1,
-          "availability": true,
-          "quantity": 1,
-          "selectedCuisson": "aucune",
-          "assignedUserId": "3",
-          "itemStatus": "en_preparation"
-        },
-        {
-          "cartItemId": "35-aucune-1796348580340-j8ref",
-          "id": "35",
-          "name": "Wok de Légumes croquants au Soja",
-          "image": "/src/assets/images/id_35_wok_legumes.jpeg",
-          "description": "Légumes de saison sautés au wok, relevés d'une sauce soja parfumée et de graines de sésame.",
-          "price": 13.5,
-          "category_id": 1,
-          "availability": true,
-          "quantity": 1,
-          "selectedCuisson": "aucune",
-          "assignedUserId": "4",
-          "itemStatus": "en_preparation"
-        }
-      ],
-      "total_amount": 27.5,
-      "user_ids": [
-        "3",
-        "4"
-      ],
-      "status": "payée",
-      "created_at": "04/12/2026 02:43:19",
-      "paid_at": "04/12/2026 02:44:43"
-    },
-    {
-      "id": "UIK9Cl6fHiQ",
-      "table_id": 4,
-      "items": [
-        {
-          "cartItemId": "4-aucune-1796348564273-ix5ii",
-          "id": "4",
-          "name": "Bruschetta Tomates et Mozzarella",
-          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
-          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
-          "price": 8.5,
-          "category_id": 1,
-          "availability": true,
-          "stock": 37,
-          "quantity": 1,
-          "selectedCuisson": "aucune",
           "assignedUserId": "1",
           "itemStatus": "en_preparation"
-        },
-        {
-          "cartItemId": "33-aucune-1796348565074-8sbog",
-          "id": "33",
-          "name": "Carpaccio de Tomates anciennes et Basilic frais",
-          "image": "/src/assets/images/id_33_carpaccio_tomates_basilic.jpg",
-          "description": "Fines tranches de tomates anciennes colorées, huile d'olive extra vierge et feuilles de basilic frais.",
-          "price": 8,
-          "category_id": 1,
-          "availability": true,
-          "stock": 8,
-          "quantity": 1,
-          "selectedCuisson": "aucune",
-          "assignedUserId": "2",
-          "itemStatus": "en_preparation"
         }
       ],
-      "total_amount": 16.5,
+      "total_amount": 8,
       "user_ids": [
-        "1",
-        "2"
+        "1"
       ],
       "status": "payée",
-      "created_at": "04/12/2026 02:43:38",
-      "paid_at": "04/12/2026 02:44:26"
+      "created_at": "05/12/2026 23:37:54",
+      "paid_at": "05/12/2026 23:38:25"
     },
     {
-      "id": "hxK3-QQnrfA",
+      "id": "H1BSXjw0_Xo",
       "table_id": 4,
       "items": [
         {
-          "cartItemId": "34-aucune-1796350663732-1lven",
-          "id": "34",
-          "name": "Gaspacho Andalou et Croûtons à l'Ail",
-          "image": "/src/assets/images/id_34_gaspacho.jpeg",
-          "description": "Soupe froide rafraîchissante à base de tomates, poivrons et concombre, servie avec ses croûtons aillés.",
-          "price": 7.5,
-          "category_id": 1,
-          "availability": true,
-          "quantity": 1,
-          "selectedCuisson": "aucune",
-          "assignedUserId": "3",
-          "itemStatus": "en_preparation"
-        },
-        {
-          "cartItemId": "35-aucune-1796350664190-08tg3",
+          "cartItemId": "35-aucune-1796513836380-14kxw",
           "id": "35",
           "name": "Wok de Légumes croquants au Soja",
           "image": "/src/assets/images/id_35_wok_legumes.jpeg",
@@ -1363,36 +1185,47 @@
           "itemStatus": "en_preparation"
         }
       ],
-      "total_amount": 21,
+      "total_amount": 13.5,
       "user_ids": [
-        "3",
         "4"
       ],
       "status": "payée",
-      "created_at": "04/12/2026 03:17:57",
-      "paid_at": "04/12/2026 03:19:12"
+      "created_at": "06/12/2026 00:37:24",
+      "paid_at": "06/12/2026 00:43:27"
     },
     {
-      "id": "NOo8ZLTXOgc",
+      "id": "vpu7ZmmwMk0",
       "table_id": 2,
       "items": [
         {
-          "cartItemId": "4-aucune-1796350647642-158py",
-          "id": "4",
-          "name": "Bruschetta Tomates et Mozzarella",
-          "image": "/src/assets/images/id_4_bruschetta_tomates_et_mozzarella.jpeg",
-          "description": "Pain de campagne grillé frotté à l'ail, garni de tomates fraîches, mozzarella fondante et basilic.",
-          "price": 8.5,
-          "category_id": 1,
+          "cartItemId": "2-aucune-1796513852933-h7t47",
+          "id": "2",
+          "name": "Velouté de Potiron aux Châtaignes",
+          "image": "/src/assets/images/id_2_veloute_potiron_chataignes.jpeg",
+          "description": "Un velouté onctueux de potiron doux, rehaussé de éclats de châtaignes torréfiées.",
+          "price": 8,
+          "category_id": 5,
           "availability": true,
-          "stock": 37,
           "quantity": 1,
           "selectedCuisson": "aucune",
-          "assignedUserId": "1",
+          "assignedUserId": "2",
           "itemStatus": "en_preparation"
-        },
+        }
+      ],
+      "total_amount": 8,
+      "user_ids": [
+        "2"
+      ],
+      "status": "payée",
+      "created_at": "06/12/2026 00:37:40",
+      "paid_at": "06/12/2026 00:43:21"
+    },
+    {
+      "id": "CtRF_U9WzIM",
+      "table_id": 2,
+      "items": [
         {
-          "cartItemId": "33-aucune-1796350648060-r3lu2",
+          "cartItemId": "33-aucune-1796519554671-luwa1",
           "id": "33",
           "name": "Carpaccio de Tomates anciennes et Basilic frais",
           "image": "/src/assets/images/id_33_carpaccio_tomates_basilic.jpg",
@@ -1403,18 +1236,17 @@
           "stock": 8,
           "quantity": 1,
           "selectedCuisson": "aucune",
-          "assignedUserId": "2",
+          "assignedUserId": "4",
           "itemStatus": "en_preparation"
         }
       ],
-      "total_amount": 16.5,
+      "total_amount": 8,
       "user_ids": [
-        "1",
-        "2"
+        "4"
       ],
       "status": "payée",
-      "created_at": "04/12/2026 03:18:14",
-      "paid_at": "04/12/2026 03:19:00"
+      "created_at": "06/12/2026 02:12:41",
+      "paid_at": "06/12/2026 02:13:11"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,0 +1,103 @@
+/* ============================================================================
+   FEUILLE DE STYLE : Toast.css
+   RÔLE :
+   - Définit le positionnement fixe, l'apparence (thème sombre + bordures néon)
+     et l'animation d'entrée des notifications Toast.
+============================================================================ */
+
+/* --- CONTENEUR GLOBAL DES NOTIFICATIONS --- */
+.toast-container {
+  position: fixed; /* Reste ancré à l'écran même lors du défilement (scroll) */
+  bottom: 25px; /* Marge par rapport au bas de la fenêtre */
+  right: 25px; /* Marge par rapport au bord droit */
+  display: flex;
+  flex-direction: column; /* Empile les notifications verticalement */
+  gap: 10px; /* Espacement entre deux notifications simultanées */
+  z-index: 9999; /* Garantit que les toasts passent au-dessus de tous les éléments */
+  max-width: 350px; /* Limite la largeur pour préserver la lisibilité */
+  pointer-events: none; /* Rend la zone vide cliquable pour les éléments situés dessous */
+}
+
+/* --- CARTE TOAST INDIVIDUELLE --- */
+.toast-item {
+  pointer-events: auto; /* Réactive le clic sur la carte elle-même pour pouvoir la fermer */
+  background-color: #1e120d; /* Fond sombre cohérent avec l'identité graphique du projet */
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Patrick Hand", cursive, sans-serif;
+  font-size: 1.1rem;
+  color: #fef3c7; /* Texte crème doux pour un contraste élevé */
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.7);
+  cursor: pointer; /* Indique à l'utilisateur qu'il peut cliquer pour fermer */
+  animation: slideInRight 0.3s ease forwards; /* Animation fluide à l'apparition */
+  transition: transform 0.2s ease;
+}
+
+/* Légère élévation au survol de la souris */
+.toast-item:hover {
+  transform: translateY(-2px);
+}
+
+/* --- VARIANTES DE COULEURS SELON LA CRITICITÉ DU MESSAGE --- */
+
+/* 1. Succès : Vert néon */
+.toast-success {
+  border: 2px solid #39ff14;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+}
+.toast-success .toast-icon {
+  color: #39ff14;
+}
+
+/* 2. Avertissement : Orange / Ambre */
+.toast-warning {
+  border: 2px solid #fbbf24;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+}
+.toast-warning .toast-icon {
+  color: #fbbf24;
+}
+
+/* 3. Erreur : Rouge alerte */
+.toast-error {
+  border: 2px solid #ef4444;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+}
+.toast-error .toast-icon {
+  color: #ef4444;
+}
+
+/* 4. Information : Bleu électrique */
+.toast-info {
+  border: 2px solid #3b82f6;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+}
+.toast-info .toast-icon {
+  color: #3b82f6;
+}
+
+/* --- ÉLÉMENTS INTERNES DU TOAST --- */
+.toast-icon {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.toast-message {
+  flex: 1; /* Occupe tout l'espace restant à droite de l'icône */
+  line-height: 1.3;
+}
+
+/* --- ANIMATION D'ENTRÉE (GLISSEMENT DEPUIS LA DROITE) --- */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px); /* Départ décalé hors de l'écran à droite */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0); /* Position finale alignée */
+  }
+}

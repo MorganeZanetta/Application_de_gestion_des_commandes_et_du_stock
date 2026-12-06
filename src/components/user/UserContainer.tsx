@@ -1,14 +1,21 @@
 /* ============================================================================
-   UserContainer Component - UserContainer.tsx
-   Rôle : Gère la création, l'activation et la suppression sécurisée d'équipes 
-   de serveurs avec persistance dans le localStorage.
-- Mesure de sécurité : Si aucun panier n'contient d'articles, la suppression 
-  est autorisée immédiatement sans blocage serveur.
+   NOM DU COMPOSANT : UserContainer
+   FICHIER : UserContainer.tsx
+   
+   DESCRIPTION & RÔLE :
+   - Composant central de gestion des équipes de la salle/du restaurant.
+   - Permet de lister les utilisateurs récupérés via l'API (json-server), de 
+     composer une équipe à la volée, de l'activer ou de la supprimer de manière 
+     sécurisée (vérification des commandes en cours).
+   - Assure la synchronisation bidirectionnelle entre l'état local React, le 
+     localStorage et le déclenchement d'événements globaux pour la barre de navigation.
 ============================================================================ */
 
 import { useState, useEffect } from "react";
-import "../../pages/UserPage.css"; // Feuille de style associée
+import "../../pages/UserPage.css"; // Feuille de style dédiée au design de la page utilisateur
+import { useToast } from "../../context/ToastContext"; // Hook personnalisé pour l'affichage des notifications Toast
 
+// --- INTERFACES TYPESCRIPT ---
 export interface User {
   id: string;
   last_name: string;
@@ -22,113 +29,180 @@ export interface Team {
 }
 
 export function UserContainer() {
+  // Récupération du contexte des toasts pour remplacer les alert() natifs
+  const { showToast } = useToast();
+
   // ---------------------------------------------------------------------
-  // 1. ÉTATS DU COMPOSANT
+  // 1. ÉTATS LOCAUX DU COMPOSANT (Hooks useState)
   // ---------------------------------------------------------------------
+
+  // Stocke la liste brute de tous les utilisateurs récupérés depuis l'API REST
   const [users, setUsers] = useState<User[]>([]);
+
+  // Stocke les utilisateurs sélectionnés individuellement pour composer la future équipe
   const [selectedUsers, setSelectedUsers] = useState<User[]>([]);
+
+  // Stocke la saisie du nom personnalisé de l'équipe en cours de création
   const [teamName, setTeamName] = useState<string>("");
 
-  // Chargement initial sécurisé des équipes depuis le localStorage
+  // Chargement initial paresseux ("lazy initial state") des équipes enregistrées
+  // pour éviter un rendu vide au premier montage et optimiser les performances
   const [savedTeams, setSavedTeams] = useState<Team[]>(() => {
     const stored = localStorage.getItem("restaurantTeams");
     if (stored) {
       try {
         return JSON.parse(stored);
       } catch (e) {
-        console.error("Erreur de parsing des équipes initiales", e);
+        console.error(
+          "Erreur de parsing des équipes initiales depuis le localStorage :",
+          e,
+        );
       }
     }
     return [];
   });
 
+  // Récupération de l'identifiant de l'équipe active actuelle pour surligner son état
   const [activeTeamId, setActiveTeamId] = useState<string | null>(() => {
     return localStorage.getItem("activeTeamId");
   });
 
+  // Indicateur de chargement asynchrone pour afficher un loader pendant l'appel API
   const [loading, setLoading] = useState<boolean>(true);
 
   // ---------------------------------------------------------------------
-  // 2. CHARGEMENT DES UTILISATEURS (API json-server)
+  // 2. EFFET DE CHARGEMENT INITIAL (Appel API json-server)
   // ---------------------------------------------------------------------
   useEffect(() => {
+    // Connexion au json-server local sur le port 3001
     fetch("http://localhost:3001/user")
       .then((res) => res.json() as Promise<User[]>)
       .then((userData) => {
         setUsers(userData);
-        setLoading(false);
+        setLoading(false); // Fin du chargement, affichage de la grille
       })
       .catch((err) => {
-        console.error("Erreur lors du chargement des utilisateurs", err);
+        console.error("Erreur lors du chargement des utilisateurs :", err);
+        showToast("Erreur de connexion avec le serveur (port 3001).", "error");
         setLoading(false);
       });
-  }, []);
+  }, [showToast]);
 
   // ---------------------------------------------------------------------
-  // 3. SYNCHRONISATION AVEC LE LOCALSTORAGE
+  // 3. SYNCHRONISATION AUTOMATIQUE AVEC LE LOCALSTORAGE
   // ---------------------------------------------------------------------
+  // Dès que le tableau des équipes enregistrées est modifié, on met à jour
+  // le stockage local pour assurer la persistance entre les rechargements de page.
   useEffect(() => {
     localStorage.setItem("restaurantTeams", JSON.stringify(savedTeams));
   }, [savedTeams]);
 
   // ---------------------------------------------------------------------
-  // 4. GESTION DE LA SÉLECTION DES MEMBRES POUR CRÉATION
+  // 4. GESTION DE LA SÉLECTION DES MEMBRES (Toggle)
   // ---------------------------------------------------------------------
+  // Permet de sélectionner ou désélectionner un utilisateur en un clic dans la grille
   const handleUserClick = (user: User) => {
     const isAlreadySelected = selectedUsers.some((u) => u.id === user.id);
     if (isAlreadySelected) {
+      // Si déjà sélectionné, on le retire du tableau
       setSelectedUsers(selectedUsers.filter((u) => u.id !== user.id));
     } else {
+      // Sinon, on l'ajoute à la sélection en cours
       setSelectedUsers([...selectedUsers, user]);
     }
   };
 
   // ---------------------------------------------------------------------
-  // 5. ACTIONS : CRÉER, ACTIVER OU SUPPRIMER UNE ÉQUIPE
+  // 5. ACTIONS MÉTIER : CRÉER, ACTIVER & SUPPRIMER UNE ÉQUIPE
   // ---------------------------------------------------------------------
+
+  /**
+   * Enregistre une nouvelle équipe avec les membres sélectionnés,
+   * l'active immédiatement et met à jour le contexte global.
+   */
   const handleCreateTeam = () => {
+    // Sécurité : Interdire la création d'une équipe vide
     if (selectedUsers.length === 0) {
-      alert("Veuillez sélectionner au moins un membre pour l'équipe.");
+      showToast(
+        "Veuillez sélectionner au moins un membre pour l'équipe.",
+        "warning",
+      );
       return;
     }
 
+    // Attribution d'un nom par défaut si le champ de texte est laissé vide
     const defaultName = `Équipe ${savedTeams.length + 1}`;
     const finalName = teamName.trim() || defaultName;
 
+    // Construction de l'objet Team structuré
     const newTeam: Team = {
-      id: Date.now().toString(),
+      id: Date.now().toString(), // Génération d'un ID unique basé sur le timestamp
       name: finalName,
       members: selectedUsers,
     };
 
+    // Mise à jour de la liste globale des équipes
     const updatedTeams = [...savedTeams, newTeam];
     setSavedTeams(updatedTeams);
 
-    localStorage.setItem("restaurantTeams", JSON.stringify(updatedTeams));
+    // Sauvegarde de l'équipe active dans le localStorage pour l'ensemble de l'application
     localStorage.setItem("activeUsers", JSON.stringify(selectedUsers));
     localStorage.setItem("activeTeamId", newTeam.id);
-
     setActiveTeamId(newTeam.id);
 
+    // Déclenchement d'un événement global pour notifier les autres composants (ex: Navbar)
+    window.dispatchEvent(new Event("storage"));
+
+    // Réinitialisation du formulaire de création
     setSelectedUsers([]);
     setTeamName("");
-    alert(`Équipe "${finalName}" créée et activée avec succès ! 🚀`);
+
+    showToast(
+      `Équipe "${finalName}" créée et activée avec succès ! 🚀`,
+      "success",
+    );
   };
 
+  /**
+   * Bascule (toggle) l'activation d'une équipe :
+   * - Si l'équipe est déjà active, on la désactive.
+   * - Si elle est inactive, on l'active.
+   */
   const handleActivateTeam = (team: Team) => {
-    localStorage.setItem("activeUsers", JSON.stringify(team.members));
-    localStorage.setItem("activeTeamId", team.id);
-    setActiveTeamId(team.id);
-    alert(`Équipe "${team.name}" définie comme active ! 🎯`);
+    if (activeTeamId === team.id) {
+      // Désactivation de l'équipe actuelle
+      localStorage.removeItem("activeUsers");
+      localStorage.removeItem("activeTeamId");
+      setActiveTeamId(null);
+
+      // Notification globale
+      window.dispatchEvent(new Event("storage"));
+
+      showToast(`Équipe "${team.name}" désactivée.`, "info");
+    } else {
+      // Activation de la nouvelle équipe
+      localStorage.setItem("activeUsers", JSON.stringify(team.members));
+      localStorage.setItem("activeTeamId", team.id);
+      setActiveTeamId(team.id);
+
+      // Notification globale
+      window.dispatchEvent(new Event("storage"));
+
+      showToast(`Équipe "${team.name}" définie comme active ! 🎯`, "success");
+    }
   };
 
-  // 🛡️ Suppression sécurisée avec vérification du panier et du serveur
+  /**
+   * Supprime une équipe de manière sécurisée :
+   * - Vérifie si une commande active et non soldée est rattachée à cette équipe.
+   * - Demande une confirmation visuelle avant suppression définitive.
+   */
   const handleDeleteTeam = async (teamId: string) => {
     const targetTeam = savedTeams.find((t) => t.id === teamId);
     if (!targetTeam) return;
 
-    // Mesure de sécurité : On vérifie si l'un des paniers du localStorage contient des articles
     let hasCartItems = false;
+    // Analyse des paniers stockés localement
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
       if (key && key.startsWith("restaurantCart_")) {
@@ -145,7 +219,7 @@ export function UserContainer() {
       }
     }
 
-    // S'il y a des articles dans un panier, on interroge le serveur pour bloquer si une commande active existe
+    // Si des éléments sont en cours, vérification approfondie auprès de l'API des commandes
     if (hasCartItems) {
       try {
         const res = await fetch("http://localhost:3001/order");
@@ -153,6 +227,7 @@ export function UserContainer() {
 
         const teamMemberIds = targetTeam.members.map((m) => m.id);
 
+        // Règle métier : une équipe liée à une commande active ne peut pas être supprimée
         const hasActiveOrder = orders.some((order: any) => {
           const isOrderActive =
             order.status &&
@@ -165,32 +240,38 @@ export function UserContainer() {
         });
 
         if (hasActiveOrder) {
-          alert(
-            "❌ Action impossible : Une commande active contient des articles pour cette équipe. Veuillez solder ou réinitialiser la commande avant de supprimer l'équipe.",
+          showToast(
+            "❌ Action impossible : Une commande active contient des articles pour cette équipe.",
+            "error",
           );
           return;
         }
       } catch (err) {
-        console.error("Erreur lors de la vérification des commandes", err);
+        console.error(
+          "Erreur lors de la vérification des commandes sur le serveur :",
+          err,
+        );
       }
     }
 
-    // Si pas de panier actif ou pas de commande en cours, on autorise la suppression
+    // Demande de confirmation standard avant la suppression effective
     if (window.confirm("Voulez-vous vraiment supprimer cette équipe ?")) {
       const updatedTeams = savedTeams.filter((t) => t.id !== teamId);
       setSavedTeams(updatedTeams);
-      localStorage.setItem("restaurantTeams", JSON.stringify(updatedTeams));
 
+      // Si l'équipe supprimée était l'équipe active, on nettoie le localStorage associé
       if (activeTeamId === teamId) {
         localStorage.removeItem("activeUsers");
         localStorage.removeItem("activeTeamId");
         setActiveTeamId(null);
+        window.dispatchEvent(new Event("storage"));
       }
+      showToast("Équipe supprimée avec succès.", "info");
     }
   };
 
   // ---------------------------------------------------------------------
-  // 6. RENDU GRAPHIQUE PRINCIPAL
+  // 6. RENDU CONDITIONNEL : CHARGEMENT EN COURS (Loader)
   // ---------------------------------------------------------------------
   if (loading) {
     return (
@@ -200,84 +281,56 @@ export function UserContainer() {
     );
   }
 
+  // ---------------------------------------------------------------------
+  // 7. RENDU GRAPHIQUE PRINCIPAL (JSX)
+  // ---------------------------------------------------------------------
   return (
     <div className="user-manager-container">
+      {/* En-tête principal de la page */}
       <div className="user-header">
         <h1 className="user-title">
           👤 Gestion et Création d'Équipes Distinctes
         </h1>
       </div>
 
-      {/* Liste des équipes enregistrées */}
-      <div
-        className="selected-table-panel"
-        style={{ marginBottom: "30px", borderStyle: "solid" }}
-      >
+      {/* Panneau supérieur : Liste des équipes déjà enregistrées */}
+      <div className="selected-table-panel saved-teams-panel">
         <h3>🛡️ Équipes enregistrées ({savedTeams.length})</h3>
         {savedTeams.length > 0 ? (
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "12px",
-              width: "100%",
-              marginTop: "10px",
-            }}
-          >
+          <div className="saved-teams-list">
             {savedTeams.map((team) => {
               const isActive = activeTeamId === team.id;
               return (
                 <div
                   key={team.id}
-                  style={{
-                    backgroundColor: "#2a1810",
-                    padding: "12px",
-                    borderRadius: "10px",
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    border: isActive
-                      ? "2px solid #39ff14"
-                      : "1px solid rgba(251, 191, 36, 0.3)",
-                  }}
+                  className={`team-item-card ${isActive ? "active-team" : ""}`}
                 >
-                  <div style={{ textAlign: "left" }}>
-                    <strong style={{ color: "#facc15", fontSize: "1.1rem" }}>
+                  <div className="team-item-info">
+                    <strong className="team-item-name">
                       {team.name}{" "}
                       {isActive && (
-                        <span style={{ color: "#39ff14", fontSize: "0.9rem" }}>
-                          (Active ✓)
-                        </span>
+                        <span className="team-active-label">(Active ✓)</span>
                       )}
                     </strong>
-                    <p style={{ margin: "4px 0 0 0", fontSize: "0.95rem" }}>
+                    <p className="team-members-text">
                       Membres :{" "}
                       {team.members
                         .map((u) => `${u.first_name} ${u.last_name}`)
                         .join(", ")}
                     </p>
                   </div>
-                  <div style={{ display: "flex", gap: "8px" }}>
+                  <div className="team-item-actions">
+                    {/* Bouton d'activation dynamique (Orange par défaut, Vert si actif) */}
                     <button
-                      className="action-btn"
+                      className={`action-btn team-activate-btn ${isActive ? "active-team-btn" : ""}`}
                       onClick={() => handleActivateTeam(team)}
-                      style={{
-                        padding: "6px 12px",
-                        fontSize: "0.9rem",
-                        opacity: isActive ? 0.7 : 1,
-                      }}
                     >
-                      {isActive ? "Active" : "Activer"}
+                      {isActive ? "Active ✓" : "Activer"}
                     </button>
+                    {/* Bouton de suppression sécurisée */}
                     <button
-                      className="action-btn"
+                      className="action-btn team-delete-btn"
                       onClick={() => handleDeleteTeam(team.id)}
-                      style={{
-                        padding: "6px 12px",
-                        fontSize: "0.9rem",
-                        backgroundColor: "#ef4444",
-                        color: "#fff",
-                      }}
                     >
                       Supprimer
                     </button>
@@ -287,19 +340,18 @@ export function UserContainer() {
             })}
           </div>
         ) : (
-          <p style={{ fontStyle: "italic", opacity: 0.7, margin: 0 }}>
+          <p className="empty-teams-text">
             Aucune équipe enregistrée pour le moment. Créez-en une ci-dessous.
           </p>
         )}
       </div>
 
-      <div className="user-header" style={{ marginBottom: "15px" }}>
-        <h2 className="user-title" style={{ fontSize: "1.4rem" }}>
-          Créer une nouvelle équipe
-        </h2>
+      {/* En-tête de la section de création */}
+      <div className="user-header creation-header">
+        <h2 className="user-title creation-title">Créer une nouvelle équipe</h2>
       </div>
 
-      {/* Grille de sélection des utilisateurs individuels */}
+      {/* Grille interactive de sélection des membres individuels */}
       <div className="tables-grid">
         {users.map((user) => {
           const isSelected = selectedUsers.some((u) => u.id === user.id);
@@ -308,7 +360,6 @@ export function UserContainer() {
               key={user.id}
               className={`table-card ${isSelected ? "selected" : ""}`}
               onClick={() => handleUserClick(user)}
-              style={{ borderColor: isSelected ? "#39ff14" : "#fbbf24" }}
             >
               <div className="table-number">
                 {user.first_name} {user.last_name}
@@ -324,42 +375,28 @@ export function UserContainer() {
         })}
       </div>
 
-      {/* Panneau de validation pour enregistrer l'équipe */}
+      {/* Panneau de validation dynamique (S'affiche uniquement si au moins un membre est sélectionné) */}
       {selectedUsers.length > 0 && (
-        <div className="selected-table-panel">
+        <div className="selected-table-panel validation-panel">
           <h3>
             ✅ Membres sélectionnés ({selectedUsers.length}) :{" "}
             {selectedUsers
               .map((u) => `${u.first_name} ${u.last_name}`)
               .join(", ")}
           </h3>
-          <div
-            style={{
-              margin: "15px 0",
-              display: "flex",
-              gap: "10px",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
+          <div className="team-input-wrapper">
             <input
               type="text"
               placeholder="Nom de l'équipe (ex: Table 4, VIP...)"
               value={teamName}
               onChange={(e) => setTeamName(e.target.value)}
-              style={{
-                padding: "8px 12px",
-                borderRadius: "8px",
-                border: "1px solid #fbbf24",
-                backgroundColor: "#121212",
-                color: "#fef3c7",
-                fontFamily: "inherit",
-                fontSize: "1rem",
-                width: "250px",
-              }}
+              className="team-name-input"
             />
           </div>
-          <button className="action-dfn action-btn" onClick={handleCreateTeam}>
+          <button
+            className="action-btn team-submit-btn"
+            onClick={handleCreateTeam}
+          >
             Enregistrer et activer l'équipe
           </button>
         </div>

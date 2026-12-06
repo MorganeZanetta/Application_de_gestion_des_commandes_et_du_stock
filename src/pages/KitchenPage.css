@@ -17,15 +17,16 @@
   color: #fef3c7;
 }
 
-/* Titres principaux des sections cuisine (typographie rétro et lueur jaune) */
+/* Titres principaux des sections cuisine (plus petits et moins flashy) */
 .kitchen-container h1,
 .order-queue-container h2 {
   font-family: "Permanent Marker", cursive, sans-serif;
-  color: #facc15;
+  color: #fbbf24;
   text-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
-  margin-bottom: 25px;
-  font-size: 1.8rem;
+  margin: 0;
+  font-size: 1.8rem; /* Taille plus petite et élégante */
   text-align: center;
+  width: 100%;
   border-bottom: 2px dashed rgba(251, 191, 36, 0.3);
   padding-bottom: 12px;
 }
